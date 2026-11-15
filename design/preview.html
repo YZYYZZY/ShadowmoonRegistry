@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shadowmoon · 设计规范 v0.3</title>
+<link rel="stylesheet" href="../packages/tokens/tokens.css" />
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:56px}
+  body{
+    margin:0;color:var(--sm-fg);font-family:var(--sm-font-sans);font-size:13px;line-height:1.55;
+    background:var(--sm-bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  svg{display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* ================= 顶栏（扁平，不抢戏） ================= */
+  .chrome{
+    position:sticky;top:0;z-index:10;height:40px;display:flex;align-items:center;gap:18px;
+    padding:0 28px;border-bottom:1px solid var(--sm-line);
+    background:rgba(5,5,5,.92);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  }
+  .brand{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:600;letter-spacing:.18em}
+  .brand i{width:6px;height:6px;background:var(--sm-gold);display:block}
+  .brand small{font-weight:400;color:var(--sm-fg-3);font-size:10px;letter-spacing:.14em;margin-left:2px}
+  .chrome nav{display:flex;gap:16px;margin-left:auto}
+  .chrome nav a{
+    font-family:var(--sm-font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--sm-fg-3);text-decoration:none;padding:4px 0;
+    border-bottom:1px solid transparent;
+    transition:color var(--sm-dur-hover) var(--sm-ease),border-color var(--sm-dur-hover) var(--sm-ease);
+  }
+  .chrome nav a:hover{color:var(--sm-fg);border-bottom-color:var(--sm-gold)}
+  .chrome .ver{font-family:var(--sm-font-mono);font-size:10px;color:var(--sm-fg-3);letter-spacing:.08em}
+
+  /* ================= 页头：规格表，不是 landing page ================= */
+  .masthead{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end;padding:52px 0 30px}
+  .kicker{font-family:var(--sm-font-mono);font-size:10px;letter-spacing:.22em;color:var(--sm-gold)}
+  h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;font-weight:500;margin:12px 0 10px}
+  .lede{max-width:56ch;color:var(--sm-fg-2);font-size:13px;margin:0}
+  .lede b{color:var(--sm-fg);font-weight:500}
+  .spec-meta{display:grid;grid-template-columns:repeat(4,auto);gap:0 26px;border-left:1px solid var(--sm-line);padding-left:26px}
+  .spec-meta div{display:flex;flex-direction:column;gap:5px}
+  .spec-meta span{font-family:var(--sm-font-mono);font-size:9px;letter-spacing:.16em;color:var(--sm-fg-3)}
+  .spec-meta b{font-family:var(--sm-font-mono);font-size:12px;font-weight:500;color:var(--sm-fg)}
+
+  /* ================= 区块：左标签 + 右内容 ================= */
+  .spec{display:grid;grid-template-columns:176px 1fr;gap:40px;padding:38px 0;border-top:1px solid var(--sm-line)}
+  .side{align-self:start}
+  .sec-no{font-family:var(--sm-font-mono);font-size:10px;letter-spacing:.14em;color:var(--sm-gold)}
+  .side h2{font-size:14px;font-weight:500;margin:8px 0 6px;letter-spacing:0}
+  .side p{font-size:11px;color:var(--sm-fg-3);margin:0;line-height:1.65;max-width:22ch}
+
+  /* ================= 色彩：表格 ================= */
+  .swatches{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+  .sw{
+    display:grid;grid-template-columns:20px 76px 1fr auto;align-items:center;gap:10px;
+    padding:8px 0;border-bottom:1px solid var(--sm-line);
+  }
+  .sw i{width:20px;height:20px;border:1px solid rgba(255,255,255,.16)}
+  .sw b{font-size:11.5px;font-weight:500}
+  .sw em{font-style:normal;font-size:11px;color:var(--sm-fg-3)}
+  .sw code{font-family:var(--sm-font-mono);font-size:10px;color:var(--sm-fg-3);text-align:right;white-space:nowrap}
+  .sw.goldrow code{color:var(--sm-gold)}
+
+  .note{
+    margin-top:16px;border-left:2px solid var(--sm-gold);padding:2px 0 2px 12px;
+    font-size:11.5px;color:var(--sm-fg-2);line-height:1.7;
+  }
+  .note b{color:var(--sm-fg);font-weight:500}
+
+  /* ================= 字体 ================= */
+  .tr{display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--sm-line)}
+  .tr:last-child{border-bottom:0}
+  .tr .s{color:var(--sm-fg);letter-spacing:-.02em;white-space:nowrap}
+  .tr .spec2{font-family:var(--sm-font-mono);font-size:10px;color:var(--sm-fg-3);text-align:right;line-height:1.7}
+  .fonts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .fonts span{
+    font-family:var(--sm-font-mono);font-size:10px;color:var(--sm-fg-3);
+    border:1px solid var(--sm-line);padding:3px 7px;border-radius:1px;
+  }
+
+  /* ================= 玻璃 ================= */
+  .lab{
+    position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px;height:250px;overflow:hidden;
+    border:1px solid var(--sm-line);border-radius:var(--sm-r-panel);
+    background:
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/100% 24px,
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/24px 100%,
+      radial-gradient(220px 160px at 78% 24%,rgba(201,162,39,.14),transparent 70%),
+      #090909;
+  }
+  .lab .cap{position:absolute;left:20px;bottom:10px;font-family:var(--sm-font-mono);font-size:9px;letter-spacing:.1em;color:var(--sm-fg-3)}
+  .lab .ops{position:absolute;right:14px;top:12px;z-index:2}
+
+  .glass{
+    position:relative;border-radius:var(--sm-r-card);overflow:hidden;padding:14px;
+    background:var(--sm-glass-bg);
+    -webkit-backdrop-filter:blur(var(--sm-glass-blur)) saturate(var(--sm-glass-sat));
+    backdrop-filter:blur(var(--sm-glass-blur)) saturate(var(--sm-glass-sat));
+    border:1px solid var(--sm-glass-border);
+    box-shadow:var(--sm-glass-inset),var(--sm-glass-shadow);
+  }
+  .glass::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--sm-noise);opacity:var(--sm-noise-opacity);mix-blend-mode:overlay}
+  .glass::before{
+    content:"";position:absolute;width:200px;height:200px;left:50%;top:50%;margin:-100px 0 0 -100px;
+    background:radial-gradient(circle,rgba(255,255,255,.10),transparent 62%);
+    transform:translate(var(--gx,0px),var(--gy,0px));opacity:0;pointer-events:none;
+    transition:opacity var(--sm-dur-hover) var(--sm-ease),transform 160ms var(--sm-ease-glass);
+  }
+  .glass:hover::before{opacity:1}
+  .glass h4{margin:0 0 6px;font-size:12px;font-weight:500;letter-spacing:.02em}
+  .glass p{margin:0;font-size:10.5px;color:var(--sm-fg-2);line-height:1.75;font-family:var(--sm-font-mono)}
+  .solid{border-radius:var(--sm-r-card);border:1px solid var(--sm-line);background:#0b0b0b;padding:14px}
+  .solid h4{margin:0 0 6px;font-size:12px;font-weight:500}
+  .solid p{margin:0;font-size:10.5px;color:var(--sm-fg-2);line-height:1.75;font-family:var(--sm-font-mono)}
+
+  /* ================= 组件：单线表格 ================= */
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--sm-line);border-radius:var(--sm-r-panel);overflow:hidden}
+  .cell{padding:16px 18px;border-right:1px solid var(--sm-line);border-bottom:1px solid var(--sm-line);min-height:104px}
+  .cell:nth-child(2n){border-right:0}
+  .cell:nth-last-child(-n+2){border-bottom:0}
+  .lab2{font-family:var(--sm-font-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--sm-fg-3);margin-bottom:14px}
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+  .btn{
+    height:30px;padding:0 12px;border-radius:var(--sm-r-control);border:1px solid transparent;
+    font:inherit;font-size:11.5px;font-weight:500;letter-spacing:.02em;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--sm-fg-2);
+    transition:background var(--sm-dur-hover) var(--sm-ease),color var(--sm-dur-hover) var(--sm-ease),
+      border-color var(--sm-dur-hover) var(--sm-ease);
+  }
+  .btn:focus-visible{outline:1px solid var(--sm-gold);outline-offset:2px}
+  .btn.primary{border-color:var(--sm-gold-line);color:var(--sm-gold)}
+  .btn.primary:hover{background:var(--sm-gold);border-color:var(--sm-gold);color:#050505}
+  .btn.primary:active{background:var(--sm-gold-deep);border-color:var(--sm-gold-deep);color:var(--sm-gold-bright)}
+  .btn.outline{border-color:var(--sm-line-strong);color:var(--sm-fg-2)}
+  .btn.outline:hover{border-color:rgba(255,255,255,.28);color:var(--sm-fg);background:rgba(255,255,255,.03)}
+  .btn.ghost{color:var(--sm-fg-3)}
+  .btn.ghost:hover{color:var(--sm-fg-2);background:rgba(255,255,255,.04)}
+  .btn.danger{color:var(--sm-danger);border-color:rgba(169,74,69,.38)}
+  .btn.danger:hover{background:var(--sm-danger-dim)}
+  .btn:disabled{opacity:.35;cursor:not-allowed}
+
+  .field{
+    display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;border-radius:var(--sm-r-control);
+    background:#0c0c0c;border:1px solid var(--sm-line-strong);color:var(--sm-fg-3);font-size:11.5px;
+    transition:border-color var(--sm-dur-hover) var(--sm-ease);
+  }
+  .field:focus-within{border-color:var(--sm-gold);box-shadow:0 0 0 1px var(--sm-gold-ghost)}
+  .field input{all:unset;flex:1;color:var(--sm-fg);caret-color:var(--sm-gold);font:inherit;font-size:11.5px}
+  .field input::placeholder{color:var(--sm-fg-3)}
+  .kbd{
+    font-family:var(--sm-font-mono);font-size:9px;color:var(--sm-fg-3);
+    border:1px solid var(--sm-line-strong);border-bottom-width:2px;border-radius:1px;padding:1px 4px;
+  }
+
+  .switch{
+    width:32px;height:18px;border-radius:2px;background:#151515;border:1px solid var(--sm-line-strong);
+    position:relative;cursor:pointer;flex:none;transition:background var(--sm-dur-hover) var(--sm-ease),border-color var(--sm-dur-hover) var(--sm-ease);
+  }
+  .switch::after{
+    content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:1px;background:var(--sm-fg-3);
+    transition:transform var(--sm-dur-hover) var(--sm-ease),background var(--sm-dur-hover) var(--sm-ease);
+  }
+  .switch.on{background:var(--sm-gold-ghost);border-color:var(--sm-gold-line)}
+  .switch.on::after{transform:translateX(14px);background:var(--sm-gold)}
+
+  .prog{height:2px;border-radius:0;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
+  .prog i{display:block;height:100%;background:var(--sm-gold);position:relative;overflow:hidden}
+  .prog i::after{
+    content:"";position:absolute;inset:0;width:40%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+    animation:sheen 1.8s linear infinite;
+  }
+  @keyframes sheen{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
+
+  .tag{
+    font-family:var(--sm-font-mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+    padding:2px 6px;border-radius:1px;border:1px solid var(--sm-line-strong);color:var(--sm-fg-3);
+    display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  }
+  .tag.gold{color:var(--sm-gold);border-color:var(--sm-gold-line)}
+  .tag.bad{color:var(--sm-danger);border-color:rgba(169,74,69,.42)}
+  .sq{width:5px;height:5px;border-radius:1px;background:var(--sm-fg-3);display:inline-block;flex:none}
+  .sq.gold{background:var(--sm-gold)}
+  .sq.bad{background:var(--sm-danger)}
+
+  .sk{height:8px;background:#111;position:relative;overflow:hidden}
+  .sk::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(201,162,39,.14),transparent);
+    animation:sk 1.4s var(--sm-ease) infinite;
+  }
+  @keyframes sk{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+  /* ================= 窗口 ================= */
+  .win{border:1px solid var(--sm-line-strong);border-radius:var(--sm-r-panel);overflow:hidden;background:var(--sm-bg-raised);box-shadow:var(--sm-shadow-2)}
+  .winbar{
+    height:40px;display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid var(--sm-line);
+    background:var(--sm-glass-bg-strong);
+    -webkit-backdrop-filter:blur(16px) saturate(110%);backdrop-filter:blur(16px) saturate(110%);
+  }
+  .winbar .brand{font-size:10.5px;letter-spacing:.16em;gap:8px}
+  .winbar .brand i{width:5px;height:5px}
+  .winbar .grow{flex:1}
+  .search{
+    display:flex;align-items:center;gap:8px;width:260px;height:26px;padding:0 9px;
+    border:1px solid var(--sm-line);border-radius:var(--sm-r-control);background:#0b0b0b;
+    color:var(--sm-fg-3);font-size:11px;
+  }
+  .search input{all:unset;flex:1;color:var(--sm-fg);font:inherit;font-size:11px;caret-color:var(--sm-gold)}
+  .search input::placeholder{color:var(--sm-fg-3)}
+
+  .hub-body{display:grid;grid-template-columns:1fr 236px;min-height:352px}
+  .hub-main{padding:16px 16px 0}
+  .hub-side{
+    border-left:1px solid var(--sm-line);padding:14px;background:rgba(255,255,255,.008);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  }
+  .label{font-family:var(--sm-font-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--sm-fg-3);margin:0 0 8px}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+  .chip{
+    display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:var(--sm-r-control);
+    border:1px solid var(--sm-line);background:var(--sm-surface-1);font-size:11px;color:var(--sm-fg-2);cursor:pointer;
+    transition:border-color var(--sm-dur-hover) var(--sm-ease),background var(--sm-dur-hover) var(--sm-ease);
+  }
+  .chip:hover{border-color:var(--sm-line-strong);background:var(--sm-surface-2);color:var(--sm-fg)}
+  .chip .when{color:var(--sm-fg-3);font-size:10px}
+  .chip .ic{width:18px;height:18px;border-radius:2px;display:grid;place-items:center;background:#161616;color:var(--sm-fg-3);flex:none}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .tile{
+    position:relative;padding:11px;border-radius:var(--sm-r-card);
+    background:var(--sm-surface-1);border:1px solid var(--sm-line);cursor:pointer;
+    transition:border-color var(--sm-dur-hover) var(--sm-ease),background var(--sm-dur-hover) var(--sm-ease);
+  }
+  .tile:hover{border-color:rgba(201,162,39,.38);background:var(--sm-surface-2)}
+  .tile .top{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+  .tile .nm{font-size:11.5px;font-weight:500}
+  .tile .sb{font-size:10px;color:var(--sm-fg-3);margin-top:1px}
+  .tile .foot{display:flex;align-items:center;justify-content:space-between;font-family:var(--sm-font-mono);font-size:9px;color:var(--sm-fg-3)}
+  .tile .st{position:absolute;top:10px;right:10px}
+  .ico{width:24px;height:24px;border-radius:2px;display:grid;place-items:center;flex:none;background:#161616;color:var(--sm-fg-3)}
+  .ico.gold{color:var(--sm-gold);background:var(--sm-gold-ghost)}
+
+  .statusbar{
+    display:flex;align-items:center;gap:8px;height:30px;margin:18px -16px 0;padding:0 16px;
+    border-top:1px solid var(--sm-line);font-family:var(--sm-font-mono);font-size:9.5px;color:var(--sm-fg-3);
+  }
+  .statusbar .right{margin-left:auto}
+
+  .hub-side .bigico{width:34px;height:34px;border-radius:2px;display:grid;place-items:center;background:var(--sm-gold-ghost);color:var(--sm-gold);margin-bottom:10px}
+  .hub-side h3{font-size:14px;font-weight:500;margin:0 0 2px}
+  .hub-side .meta{font-family:var(--sm-font-mono);font-size:9.5px;color:var(--sm-fg-3)}
+  .kv{display:flex;justify-content:space-between;font-size:10.5px;padding:6px 0;border-bottom:1px solid var(--sm-line)}
+  .kv span{color:var(--sm-fg-3)}
+  .kv b{font-weight:400;color:var(--sm-fg-2);font-family:var(--sm-font-mono);font-size:9.5px}
+
+  .store-body{display:grid;grid-template-columns:132px 1fr 250px;min-height:356px}
+  .cats{padding:12px 8px;border-right:1px solid var(--sm-line);display:flex;flex-direction:column;gap:1px}
+  .cat{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--sm-r-control);font-size:11px;color:var(--sm-fg-3);cursor:pointer;transition:background var(--sm-dur-hover) var(--sm-ease),color var(--sm-dur-hover) var(--sm-ease)}
+  .cat:hover{background:rgba(255,255,255,.03);color:var(--sm-fg-2)}
+  .cat.on{background:var(--sm-gold-ghost);color:var(--sm-gold)}
+  .cat .n{margin-left:auto;font-family:var(--sm-font-mono);font-size:9px;color:var(--sm-fg-3)}
+
+  .list{padding:8px}
+  .rowitem{
+    display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--sm-r-control);cursor:pointer;
+    border:1px solid transparent;
+    transition:background var(--sm-dur-hover) var(--sm-ease),border-color var(--sm-dur-hover) var(--sm-ease);
+  }
+  .rowitem:hover{background:rgba(255,255,255,.025);border-color:var(--sm-line)}
+  .rowitem .nm{font-size:11.5px;font-weight:500}
+  .rowitem .ds{font-size:10px;color:var(--sm-fg-3);margin-top:1px}
+  .rowitem .ver{margin-left:auto;font-family:var(--sm-font-mono);font-size:10px;color:var(--sm-fg-3)}
+  .rowitem .act{width:64px;display:flex;justify-content:flex-end}
+
+  .detail{border-left:1px solid var(--sm-line);padding:14px;background:rgba(255,255,255,.008)}
+  .detail h3{font-size:14px;margin:0 0 2px;font-weight:500}
+  .detail .meta{white-space:nowrap;font-size:9px}
+  .log{font-size:10.5px;color:var(--sm-fg-2);line-height:1.9;padding-left:12px;margin:8px 0 0}
+  .log li::marker{color:var(--sm-gold)}
+
+  .storebar{
+    height:40px;display:flex;align-items:center;gap:10px;padding:0 14px;border-top:1px solid var(--sm-line);
+    background:var(--sm-glass-bg-strong);
+    -webkit-backdrop-filter:blur(16px) saturate(110%);backdrop-filter:blur(16px) saturate(110%);
+    font-size:11px;color:var(--sm-fg-3);
+  }
+  .storebar .right{margin-left:auto;display:flex;gap:6px;align-items:center}
+
+  /* ================= 动效 ================= */
+  .mgrid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--sm-line);border-radius:var(--sm-r-panel);overflow:hidden}
+  .demo{padding:16px 18px;border-right:1px solid var(--sm-line);border-bottom:1px solid var(--sm-line);min-height:140px}
+  .demo:nth-child(2n){border-right:0}
+  .demo:nth-last-child(-n+2){border-bottom:0}
+  .demo .hd{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:11px;color:var(--sm-fg-2)}
+  .demo .hd .replay{margin-left:auto}
+  .stage{display:flex;align-items:center;justify-content:center;min-height:64px}
+
+  .mini{display:flex;gap:6px}
+  .mini i{width:26px;height:26px;border-radius:2px;background:#151515;border:1px solid var(--sm-line);display:block;opacity:0}
+  .mini i.on{border-color:var(--sm-gold-line)}
+  .mini i.go{animation:flyin var(--sm-dur-enter) var(--sm-ease) forwards}
+  @keyframes flyin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .roll{font-family:var(--sm-font-mono);font-size:26px;color:var(--sm-fg);letter-spacing:-.02em}
+  .roll em{font-style:normal;color:var(--sm-gold)}
+
+  /* ================= 禁止 ================= */
+  .no-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+  .no{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--sm-line);font-size:11px;color:var(--sm-fg-3)}
+  .no svg{flex:none;color:var(--sm-danger);margin-top:1px}
+  .no b{color:var(--sm-fg-2);font-weight:500;display:block;margin-bottom:1px;font-size:11.5px}
+
+  footer{padding:28px 0 56px;border-top:1px solid var(--sm-line);font-family:var(--sm-font-mono);font-size:9.5px;letter-spacing:.06em;color:var(--sm-fg-3);display:flex;gap:14px;align-items:center}
+  footer i{width:5px;height:5px;background:var(--sm-gold);display:block}
+
+  .reveal{opacity:1;transform:none}
+
+  @media (max-width:920px){
+    .spec{grid-template-columns:1fr;gap:16px}
+    .side p{max-width:none}
+    .masthead{grid-template-columns:1fr;gap:24px;align-items:start}
+    .meta{border-left:0;padding-left:0}
+    .swatches,.cgrid,.mgrid,.no-grid{grid-template-columns:1fr}
+    .cell,.demo{border-right:0}
+    .hub-body,.store-body{grid-template-columns:1fr}
+    .hub-side,.detail{border-left:0;border-top:1px solid var(--sm-line)}
+    h1{font-size:28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{transform:none}
+    *{animation-duration:1ms !important;animation-iteration-count:1 !important}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-zip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 3v5M12 11v2M12 16v2"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="m8 9.5 4 4 4-4"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9" r="1.6"/><path d="m3.5 17.5 5-4.8 3.6 3.1 3.4-3.4 5 5.1"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8h15l-1 11.5a1.5 1.5 0 0 1-1.5 1.4H7a1.5 1.5 0 0 1-1.5-1.4Z"/><path d="M8.5 8V6a3.5 3.5 0 0 1 7 0v2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="7" cy="17" r="2.2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="m6.5 6.5 11 11"/></symbol>
+  </defs>
+</svg>
+
+<header class="chrome">
+  <div class="brand"><i></i>SHADOWMOON <small>/ DESIGN SPEC</small></div>
+  <nav>
+    <a href="#color">01 色彩</a><a href="#type">02 字体</a><a href="#glass">03 玻璃</a>
+    <a href="#comp">04 组件</a><a href="#hub">05 Hub</a><a href="#store">06 Store</a>
+    <a href="#motion">07 动效</a><a href="#no">08 禁止</a>
+  </nav>
+  <span class="ver">v0.3</span>
+</header>
+
+<main class="wrap">
+
+  <section class="masthead">
+    <div>
+      <div class="kicker">SPEC / 2026.10</div>
+      <h1>黑白金 · 锐利</h1>
+      <p class="lede">这套界面要像<b>仪器</b>，不像海报。圆角 2–6px，1px 细线定界，金色只做描边和文字；动效 ≤260ms，只为解释状态，不为表演。</p>
+    </div>
+    <div class="spec-meta">
+      <div><span>VERSION</span><b>0.3</b></div>
+      <div><span>RADIUS</span><b>2 / 4 / 6</b></div>
+      <div><span>BLUR</span><b>16px</b></div>
+      <div><span>MOTION</span><b>≤260ms</b></div>
+    </div>
+  </section>
+
+  <!-- 01 -->
+  <section class="spec reveal" id="color">
+    <aside class="side">
+      <div class="sec-no">01</div>
+      <h2>色彩</h2>
+      <p>8 个灰阶 + 1 个金色 + 1 个低饱和危险色。金色是信号，不是装饰。</p>
+    </aside>
+    <div>
+      <div class="swatches" id="swatches"></div>
+      <div class="note">
+        <b>金色只出现在六个位置：</b>主操作、当前选中、进度、关键数字、键盘焦点、品牌标识。<br>
+        禁止金色标题、金色整卡、金色背景块；单屏金色面积 ≤ 5%。
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="spec reveal" id="type">
+    <aside class="side">
+      <div class="sec-no">02</div>
+      <h2>字体</h2>
+      <p>标题 -0.02em 收紧，小标签 +0.16em 拉开。数字一律等宽。</p>
+    </aside>
+    <div>
+      <div id="types"></div>
+      <div class="fonts">
+        <span>Inter</span><span>HarmonyOS Sans SC</span><span>思源黑体</span><span>苹方</span>
+        <span>JetBrains Mono</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="spec reveal" id="glass">
+    <aside class="side">
+      <div class="sec-no">03</div>
+      <h2>液态玻璃</h2>
+      <p>只做薄薄一层。左玻璃、右实色；鼠标移入看高光跟随，位移 ≤8px。</p>
+    </aside>
+    <div class="lab">
+      <div class="ops"><button class="btn ghost" id="glassToggle">关闭模糊</button></div>
+      <div class="glass" data-follow>
+        <h4>浮层 / 顶栏 / 侧栏</h4>
+        <p>rgba(10,10,10,.62)<br>blur 16 · saturate 110%<br>inset 0 1px 0 rgba(255,255,255,.06)</p>
+      </div>
+      <div class="solid">
+        <h4>主内容区：实色</h4>
+        <p>大面积内容永远实色。<br>玻璃面积越大，越容易掉帧、字越虚。<br>同屏 ≤ 3 层。</p>
+      </div>
+      <span class="cap">GRID 24PX · 仅用于验证模糊</span>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="spec reveal" id="comp">
+    <aside class="side">
+      <div class="sec-no">04</div>
+      <h2>组件</h2>
+      <p>每个组件只有一个正确用法；状态必须齐全，不允许“长得差不多”。</p>
+    </aside>
+    <div class="cgrid">
+
+      <div class="cell">
+        <div class="lab2">按钮</div>
+        <div class="row">
+          <button class="btn primary">安装</button>
+          <button class="btn outline">稍后</button>
+          <button class="btn ghost">忽略</button>
+          <button class="btn danger">卸载</button>
+          <button class="btn outline" disabled>禁用</button>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="lab2">输入 · 开关</div>
+        <div class="row">
+          <label class="field" style="flex:1">
+            <svg width="12" height="12" style="color:var(--sm-fg-3)"><use href="#i-search"/></svg>
+            <input placeholder="搜索应用或命令" />
+            <span class="kbd">Ctrl K</span>
+          </label>
+          <span class="switch on" role="switch" aria-checked="true"></span>
+          <span class="switch" role="switch" aria-checked="false"></span>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="lab2">进度 · 状态</div>
+        <div class="prog" style="margin-bottom:12px"><i style="width:62%"></i></div>
+        <div class="row" style="justify-content:space-between">
+          <span style="font-family:var(--sm-font-mono);font-size:10px;color:var(--sm-fg-2)">62% · 4.2 MB/s · 12s</span>
+          <span class="tag gold"><span class="sq gold"></span>运行中</span>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="lab2">标签 · 骨架</div>
+        <div class="row" style="margin-bottom:12px">
+          <span class="tag">已安装</span>
+          <span class="tag gold"><span class="sq gold"></span>可更新</span>
+          <span class="tag bad"><span class="sq bad"></span>异常</span>
+        </div>
+        <div class="sk" style="width:76%"></div>
+        <div class="sk" style="width:48%;margin-top:6px"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="spec reveal" id="hub">
+    <aside class="side">
+      <div class="sec-no">05</div>
+      <h2>Hub</h2>
+      <p>打开即用：搜索在顶、最近在上、应用在下、状态在底。不做推荐位。</p>
+    </aside>
+    <div>
+      <div class="win">
+        <div class="winbar">
+          <div class="brand"><i></i>HUB</div>
+          <div class="search">
+            <svg width="11" height="11"><use href="#i-search"/></svg>
+            <input placeholder="搜索应用或命令" />
+            <span class="kbd">Ctrl K</span>
+          </div>
+          <div class="grow"></div>
+          <button class="btn ghost" style="height:26px">Store</button>
+          <button class="btn ghost" style="height:26px;width:26px;padding:0;justify-content:center"><svg width="13" height="13"><use href="#i-gear"/></svg></button>
+        </div>
+
+        <div class="hub-body">
+          <div class="hub-main">
+            <p class="label">最近使用</p>
+            <div class="chips">
+              <div class="chip">
+                <span class="ic"><svg width="10" height="10"><use href="#i-zip"/></svg></span>
+                项目资料.zip <span class="when">2m</span>
+              </div>
+              <div class="chip">
+                <span class="ic"><svg width="10" height="10"><use href="#i-photo"/></svg></span>
+                截图_10-31.png <span class="when">14m</span>
+              </div>
+              <div class="chip">
+                <span class="ic"><svg width="10" height="10"><use href="#i-play"/></svg></span>
+                重启·第 3 集 <span class="when">1d</span>
+              </div>
+            </div>
+
+            <p class="label">全部应用</p>
+            <div class="grid3">
+              <div class="tile">
+                <span class="st"><span class="sq gold"></span></span>
+                <div class="top">
+                  <span class="ico"><svg width="12" height="12"><use href="#i-zip"/></svg></span>
+                  <div><div class="nm">Zip</div><div class="sb">解压缩</div></div>
+                </div>
+                <div class="foot"><span>拖入即解压</span><span>1.2.0</span></div>
+              </div>
+
+              <div class="tile">
+                <span class="st"><span class="sq gold"></span></span>
+                <div class="top">
+                  <span class="ico"><svg width="12" height="12"><use href="#i-drop"/></svg></span>
+                  <div><div class="nm">Drop</div><div class="sb">文件传输</div></div>
+                </div>
+                <div class="foot"><span>局域网直传</span><span>0.9.3</span></div>
+              </div>
+
+              <div class="tile">
+                <span class="st"><span class="sq"></span></span>
+                <div class="top">
+                  <span class="ico"><svg width="12" height="12"><use href="#i-play"/></svg></span>
+                  <div><div class="nm">Player</div><div class="sb">播放器</div></div>
+                </div>
+                <div class="foot"><span style="color:var(--sm-gold)">可更新</span><span>1.3.2</span></div>
+              </div>
+
+              <div class="tile">
+                <span class="st"><span class="sq gold"></span></span>
+                <div class="top">
+                  <span class="ico"><svg width="12" height="12"><use href="#i-photo"/></svg></span>
+                  <div><div class="nm">Photo</div><div class="sb">看图</div></div>
+                </div>
+                <div class="foot"><span>大图秒开</span><span>1.0.4</span></div>
+              </div>
+
+              <div class="tile">
+                <span class="st"><span class="sq bad"></span></span>
+                <div class="top">
+                  <span class="ico"><svg width="12" height="12"><use href="#i-store"/></svg></span>
+                  <div><div class="nm">Store</div><div class="sb">应用管理</div></div>
+                </div>
+                <div class="foot"><span style="color:var(--sm-danger)">启动失败</span><span>—</span></div>
+              </div>
+
+              <div class="tile" style="border-style:dashed;background:transparent">
+                <div class="top" style="margin-bottom:0">
+                  <span class="ico" style="background:transparent;border:1px dashed var(--sm-line-strong)"><svg width="12" height="12"><use href="#i-plus"/></svg></span>
+                  <div><div class="nm" style="color:var(--sm-fg-3)">更多</div><div class="sb">按规范接入</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="statusbar">
+              <span class="sq gold"></span>
+              <span>LOCAL</span><span>·</span><span>NO CLOUD</span><span>·</span><span>SYNCED</span>
+              <span class="right">v0.1.0</span>
+            </div>
+          </div>
+
+          <aside class="hub-side">
+            <div class="bigico"><svg width="16" height="16"><use href="#i-zip"/></svg></div>
+            <h3>Zip</h3>
+            <div class="meta">1.2.0 · 8.4 MB</div>
+            <div style="margin:12px 0 10px">
+              <button class="btn primary" style="width:100%;justify-content:center">打开</button>
+            </div>
+            <div class="kv"><span>上次使用</span><b>2m</b></div>
+            <div class="kv"><span>安装位置</span><b>LOCAL</b></div>
+            <div class="kv" style="border-bottom:0"><span>默认动作</span><b>解压到当前目录</b></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="spec reveal" id="store">
+    <aside class="side">
+      <div class="sec-no">06</div>
+      <h2>Store</h2>
+      <p>左分类、中列表、右详情、底部玻璃操作条。安装与更新必须可见、可重试。</p>
+    </aside>
+    <div>
+      <div class="win">
+        <div class="winbar">
+          <div class="brand"><i></i>STORE</div>
+          <div class="search" style="width:240px">
+            <svg width="11" height="11"><use href="#i-search"/></svg>
+            <input placeholder="搜索应用" />
+          </div>
+          <div class="grow"></div>
+          <span class="tag gold"><span class="sq gold"></span>2 个更新</span>
+        </div>
+
+        <div class="store-body">
+          <nav class="cats">
+            <div class="cat on">全部 <span class="n">6</span></div>
+            <div class="cat">效率 <span class="n">4</span></div>
+            <div class="cat">文件 <span class="n">2</span></div>
+            <div class="cat">媒体 <span class="n">2</span></div>
+            <div class="cat">已安装 <span class="n">5</span></div>
+          </nav>
+
+          <div class="list">
+            <div class="rowitem">
+              <span class="ico"><svg width="12" height="12"><use href="#i-zip"/></svg></span>
+              <div><div class="nm">Zip</div><div class="ds">解压缩 · 拖入即完成</div></div>
+              <span class="ver">1.2.0</span>
+              <div class="act"><span class="tag gold">更新</span></div>
+            </div>
+            <div class="rowitem">
+              <span class="ico"><svg width="12" height="12"><use href="#i-drop"/></svg></span>
+              <div><div class="nm">Drop</div><div class="ds">文件传输 · 局域网直传</div></div>
+              <span class="ver">0.9.3</span>
+              <div class="act"><span class="tag">已安装</span></div>
+            </div>
+            <div class="rowitem">
+              <span class="ico"><svg width="12" height="12"><use href="#i-play"/></svg></span>
+              <div><div class="nm">Player</div><div class="ds">播放器 · 记忆进度</div></div>
+              <span class="ver">1.3.2</span>
+              <div class="act"><span class="tag gold">更新</span></div>
+            </div>
+            <div class="rowitem">
+              <span class="ico"><svg width="12" height="12"><use href="#i-photo"/></svg></span>
+              <div><div class="nm">Photo</div><div class="ds">看图 · 大图秒开</div></div>
+              <span class="ver">1.0.4</span>
+              <div class="act"><span class="tag">已安装</span></div>
+            </div>
+            <div class="rowitem">
+              <span class="ico"><svg width="12" height="12"><use href="#i-store"/></svg></span>
+              <div><div class="nm">Store</div><div class="ds">应用管理 · 当前应用</div></div>
+              <span class="ver">—</span>
+              <div class="act"><span class="tag">运行中</span></div>
+            </div>
+          </div>
+
+          <aside class="detail">
+            <div style="width:34px;height:34px;border-radius:2px;display:grid;place-items:center;background:var(--sm-gold-ghost);color:var(--sm-gold);margin-bottom:10px">
+              <svg width="16" height="16"><use href="#i-zip"/></svg>
+            </div>
+            <h3>Zip</h3>
+            <div class="meta" style="font-family:var(--sm-font-mono);font-size:9.5px;color:var(--sm-fg-3)">1.2.0 → 1.3.0 · 8.4 MB</div>
+            <div style="margin:12px 0">
+              <button class="btn primary" style="width:100%;justify-content:center">更新到 1.3.0</button>
+            </div>
+            <div class="kv"><span>更新内容</span><b>4 项</b></div>
+            <ul class="log">
+              <li>批量解压速度 +40%</li>
+              <li>支持 7z 分卷</li>
+              <li>失败原因可直接复制</li>
+              <li>修复中文乱码</li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="storebar">
+          <span>已选择 <b style="color:var(--sm-gold)">2</b> 项</span>
+          <span class="right">
+            <button class="btn ghost" style="height:26px">取消</button>
+            <button class="btn primary" style="height:26px">全部更新</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="spec reveal" id="motion">
+    <aside class="side">
+      <div class="sec-no">07</div>
+      <h2>动效</h2>
+      <p>全部 ≤260ms，位移 ≤8px。每个动效都必须解释一个状态变化。</p>
+    </aside>
+    <div>
+      <div class="mgrid">
+        <div class="demo">
+          <div class="hd">① 卡片入场 · 24ms 间隔<button class="btn ghost replay" data-replay="stagger" style="height:22px;font-size:10px">重播</button></div>
+          <div class="stage"><div class="mini" id="staggerMini"></div></div>
+        </div>
+        <div class="demo">
+          <div class="hd">② 按下 · 亮度反转<span style="margin-left:auto;font-size:10px;color:var(--sm-fg-3)">点按钮</span></div>
+          <div class="stage"><button class="btn primary" style="height:32px;padding:0 18px">立即安装</button></div>
+        </div>
+        <div class="demo">
+          <div class="hd">③ 数字滚动 · 180ms<button class="btn ghost replay" data-replay="num" style="height:22px;font-size:10px">重播</button></div>
+          <div class="stage"><div class="roll" id="numRoll">1.2<em>.0</em></div></div>
+        </div>
+        <div class="demo">
+          <div class="hd">④ 状态形变 · 字交叉淡入<button class="btn ghost replay" data-replay="morph" style="height:22px;font-size:10px">重播</button></div>
+          <div class="stage"><div id="morphBox"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="spec reveal" id="no">
+    <aside class="side">
+      <div class="sec-no">08</div>
+      <h2>禁止</h2>
+      <p>出现在任何 Shadowmoon 界面上都算缺陷，不是风格差异。</p>
+    </aside>
+    <div class="no-grid">
+      <div class="no"><svg width="12" height="12"><use href="#i-ban"/></svg><div><b>彩色渐变</b>蓝紫科技感、霓虹、彩虹</div></div>
+      <div class="no"><svg width="12" height="12"><use href="#i-ban"/></svg><div><b>金色铺面</b>金色标题、金色整卡、金色背景</div></div>
+      <div class="no"><svg width="12" height="12"><use href="#i-ban"/></svg><div><b>大圆角</b>超过 6px 的卡片、胶囊按钮</div></div>
+      <div class="no"><svg width="12" height="12"><use href="#i-ban"/></svg><div><b>辉光外发光</b>除焦点环外的任何 glow</div></div>
+      <div class="no"><svg width="12" height="12"><use href="#i-ban"/></svg><div><b>超过 3 层玻璃</b>嵌套 blur 必掉帧</div></div>
+      <div class="no"><svg width="12" height="12"><use href="#i-ban"/></svg><div><b>文字压模糊边缘</b>正文禁止落在玻璃边界</div></div>
+      <div class="no"><svg width="12" height="12"><use href="#i-ban"/></svg><div><b>无限循环动画</b>加载态除外</div></div>
+      <div class="no"><svg width="12" height="12"><use href="#i-ban"/></svg><div><b>弹跳缓动</b>bounce / elastic 一律不用</div></div>
+      <div class="no"><svg width="12" height="12"><use href="#i-ban"/></svg><div><b>系统蓝焦点框</b>必须换成 1px 金色环</div></div>
+      <div class="no"><svg width="12" height="12"><use href="#i-ban"/></svg><div><b>隐藏进度</b>静默安装、静默失败</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <i></i>
+    SHADOWMOON DESIGN SYSTEM v0.3 · 黑白金 · 锐利 · 金色 ≤5% · 动效 ≤260ms
+    <span style="margin-left:auto">TOKENS.CSS IS THE SOURCE OF TRUTH</span>
+  </footer>
+
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 截图辅助：带 #hub / #store 时只显示该区块 */
+  const hash = location.hash.slice(1);
+  if (hash) {
+    document.querySelectorAll('main > .spec').forEach(s => { if (s.id !== hash) s.style.display = 'none'; });
+    const m = document.querySelector('.masthead'); if (m) m.style.display = 'none';
+    const c = document.querySelector('.chrome'); if (c) c.style.display = 'none';
+    const f = document.querySelector('footer'); if (f) f.style.display = 'none';
+  }
+
+  /* 色板 */
+  const cs = getComputedStyle(document.documentElement);
+  const colors = [
+    ['--sm-bg','窗口底'],['--sm-bg-raised','内容区'],
+    ['--sm-surface-1','一级表面'],['--sm-surface-2','二级表面'],
+    ['--sm-surface-3','输入框'],['--sm-fg','主文字'],
+    ['--sm-fg-2','次级文字'],['--sm-fg-3','弱文字'],
+    ['--sm-line','分割线'],['--sm-line-strong','强分割线'],
+    ['--sm-gold','金色'],['--sm-gold-bright','金高光'],
+    ['--sm-gold-deep','金暗部'],['--sm-danger','危险'],
+  ];
+  const host = document.getElementById('swatches');
+  for (const [v,label] of colors) {
+    const val = cs.getPropertyValue(v).trim();
+    const el = document.createElement('div');
+    el.className = 'sw' + (v.includes('gold') ? ' goldrow' : '');
+    el.innerHTML = `<i style="background:${val}"></i><b>${label}</b><em>${v.replace('--sm-','')}</em><code>${val}</code>`;
+    host.appendChild(el);
+  }
+
+  /* 字阶 */
+  const types = [
+    ['40px',600,'启动页 / 空状态'],
+    ['28px',600,'面板大标题'],
+    ['20px',500,'区块标题'],
+    ['16px',500,'卡片标题'],
+    ['14px',400,'正文'],
+    ['12px',400,'辅助 / 标签'],
+  ];
+  const t = document.getElementById('types');
+  for (const [size,weight,use] of types) {
+    const el = document.createElement('div');
+    el.className = 'tr';
+    el.innerHTML = `<span class="s" style="font-size:${size};font-weight:${weight}">锚定当下，击穿时滞</span>
+      <span class="spec2">${size} / ${weight}<br>${use}</span>`;
+    t.appendChild(el);
+  }
+
+  /* 玻璃高光跟随（≤8px） */
+  document.querySelectorAll('[data-follow]').forEach(el => {
+    if (reduce) return;
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const dx = Math.max(-8, Math.min(8, (e.clientX - r.left - r.width / 2) * 0.1));
+      const dy = Math.max(-8, Math.min(8, (e.clientY - r.top - r.height / 2) * 0.1));
+      el.style.setProperty('--gx', dx + 'px');
+      el.style.setProperty('--gy', dy + 'px');
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.setProperty('--gx', '0px');
+      el.style.setProperty('--gy', '0px');
+    });
+  });
+
+  /* 玻璃开关 */
+  const gt = document.getElementById('glassToggle');
+  let on = true;
+  gt.addEventListener('click', () => {
+    on = !on;
+    document.querySelectorAll('.lab .glass').forEach(el => {
+      el.style.backdropFilter = on ? '' : 'none';
+      el.style.webkitBackdropFilter = on ? '' : 'none';
+      el.style.background = on ? '' : 'rgba(10,10,10,.92)';
+    });
+    gt.textContent = on ? '关闭模糊' : '开启模糊';
+  });
+
+  /* 入场 */
+  const io = new IntersectionObserver(es => {
+    es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ① 交错入场 */
+  const miniHost = document.getElementById('staggerMini');
+  for (let i = 0; i < 6; i++) miniHost.appendChild(document.createElement('i'));
+  function playStagger() {
+    const items = [...miniHost.children];
+    items.forEach((el, i) => {
+      el.classList.remove('go');
+      el.style.animationDelay = (i * 24) + 'ms';
+      void el.offsetWidth;
+      el.classList.add('go');
+    });
+  }
+  document.querySelector('[data-replay="stagger"]').addEventListener('click', playStagger);
+  const seen = new IntersectionObserver(es => {
+    if (es[0].isIntersecting) { playStagger(); seen.disconnect(); }
+  }, { threshold: 0.4 });
+  seen.observe(miniHost);
+
+  /* ③ 数字滚动 180ms */
+  const numEl = document.getElementById('numRoll');
+  let numState = 0;
+  function playNum() {
+    const target = 1.3, from = 1.2, t0 = performance.now(), dur = 180;
+    numState++;
+    const my = numState;
+    function frame(now) {
+      if (my !== numState) return;
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const v = from + (target - from) * eased;
+      numEl.innerHTML = v.toFixed(2).replace('.', '<em>.</em>');
+      if (p < 1) requestAnimationFrame(frame);
+      else numEl.innerHTML = '1.3<em>.0</em>';
+    }
+    requestAnimationFrame(frame);
+  }
+  document.querySelector('[data-replay="num"]').addEventListener('click', playNum);
+
+  /* ④ 状态形变 */
+  const morph = document.getElementById('morphBox');
+  const states = [
+    { cls: 'primary', txt: '安装' },
+    { cls: 'outline', txt: '安装中 62%' },
+    { cls: 'ghost', txt: '打开' },
+  ];
+  let mi = 0;
+  function setMorph() {
+    const s = states[mi % states.length];
+    morph.innerHTML = `<button class="btn ${s.cls}" style="min-width:112px;justify-content:center">${s.txt}</button>`;
+    morph.querySelector('button').addEventListener('click', () => { mi++; setMorph(); });
+    mi++;
+  }
+  document.querySelector('[data-replay="morph"]').addEventListener('click', () => { mi = 0; setMorph(); });
+  setMorph();
+
+  /* 开关 */
+  document.querySelectorAll('.switch').forEach(s => {
+    s.addEventListener('click', () => {
+      s.classList.toggle('on');
+      s.setAttribute('aria-checked', s.classList.contains('on'));
+    });
+  });
+})();
+</script>
+</body>
+</html>

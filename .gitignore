@@ -1,0 +1,23 @@
+# Shadowmoon Shared：设计令牌 / i18n 内核 / 包管理核心 / 清单 / 文档 / 分发工具
+# 应用仓库在 apps/ 下各自独立成库，本仓库不跟踪
+
+/apps/
+
+# ===== 本地工作区数据 =====
+/.workbuddy/
+/.git-old-backup/
+
+# ===== 本地分发产物（exe 体积大，走 Release 而非 git 历史） =====
+/feed/files/
+
+# ===== DSH 插件是独立仓库，不推送 =====
+/dsh-thinking-level-slider/
+/.dsh-thinking-slider-tools/
+
+# ===== 临时与系统文件 =====
+.tmp_*
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db
+desktop.ini

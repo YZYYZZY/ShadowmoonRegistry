@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-01T08:47:25.457Z",
+  "packages": {
+    "hub": {
+      "name": "Shadowmoon Hub",
+      "summary": "打开即用，一步直达",
+      "latest": "0.1.0",
+      "versions": {
+        "0.1.0": {
+          "file": "files/hub-0.1.0.exe",
+          "sha256": "1aea2929eae514239585d39b8f7562bf2febee8ef8081d371aa298cdaece33ed",
+          "size": 14228480,
+          "entry": "hub.exe",
+          "deps": {}
+        }
+      }
+    },
+    "store": {
+      "name": "Shadowmoon Store",
+      "summary": "安装、更新、卸载，状态透明",
+      "latest": "0.1.0",
+      "versions": {
+        "0.1.0": {
+          "file": "files/store-0.1.0.exe",
+          "sha256": "f079f24990b3cb09f97fa7615d0bcc0514feb3e20126d078e03a6ec9d27815a6",
+          "size": 13453824,
+          "entry": "store.exe",
+          "deps": {}
+        }
+      }
+    }
+  }
+}

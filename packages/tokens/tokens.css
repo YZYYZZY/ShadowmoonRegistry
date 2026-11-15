@@ -1,0 +1,250 @@
+/*
+ * Shadowmoon Design Tokens · v0.3  「黑白金 · 锐利」
+ * 唯一事实来源。任何应用禁止写死颜色/字号/间距/圆角/时长，只能引用变量。
+ *
+ * 三条铁律：
+ *   1. 金色只用于：主操作、当前选中、进度、关键数字、焦点、品牌标识。
+ *   2. 金色面积 ≤ 画面 5%；金色做线、做文字，不做面。
+ *   3. 玻璃只用于浮层/顶栏/侧栏/底部条；主内容区实色。
+ *
+ * v0.3 相对 v0.2：圆角 8/14/20 → 2/4/6；去辉光；动效 460 → 260ms；金色由填充改为描边。
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ============ 底色 Base ============ */
+  --sm-bg: #050505;          /* 窗口底 */
+  --sm-bg-raised: #080808;   /* 主内容区 */
+  --sm-surface-1: #0d0d0d;   /* 一级表面：卡片 */
+  --sm-surface-2: #131313;   /* 二级表面：悬停/选中 */
+  --sm-surface-3: #1a1a1a;   /* 输入框 / 键帽 */
+
+  /* ============ 文字 Foreground ============ */
+  --sm-fg: #ededed;
+  --sm-fg-2: #9a9a9a;
+  --sm-fg-3: #5c5c5c;
+
+  /* ============ 描边 Line ============ */
+  --sm-line: rgba(255, 255, 255, 0.07);
+  --sm-line-strong: rgba(255, 255, 255, 0.14);
+
+  /* ============ 金色 Gold（唯一强调色） ============ */
+  --sm-gold: #c9a227;
+  --sm-gold-bright: #e0bb4a;
+  --sm-gold-deep: #7a5f14;
+  --sm-gold-line: rgba(201, 162, 39, 0.55);
+  --sm-gold-ghost: rgba(201, 162, 39, 0.07);
+  --sm-gold-glow: rgba(201, 162, 39, 0.16); /* 仅焦点，做描边扩散，不做模糊光晕 */
+
+  /* ============ 语义 Danger ============ */
+  --sm-danger: #a94a45;
+  --sm-danger-dim: rgba(169, 74, 69, 0.10);
+
+  /* ============ 液态玻璃 Glass ============ */
+  --sm-glass-bg: rgba(10, 10, 10, 0.62);
+  --sm-glass-bg-strong: rgba(8, 8, 8, 0.78);
+  --sm-glass-blur: 16px;
+  --sm-glass-sat: 110%;
+  --sm-glass-border: rgba(255, 255, 255, 0.09);
+  --sm-glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --sm-glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+  /* ============ 字体 Type ============ */
+  --sm-font-sans: "Inter", "HarmonyOS Sans SC", "Source Han Sans SC",
+    "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  --sm-font-mono: "JetBrains Mono", "SF Mono", "Cascadia Mono", Consolas, monospace;
+
+  --sm-fs-12: 12px;
+  --sm-fs-14: 14px;
+  --sm-fs-16: 16px;
+  --sm-fs-20: 20px;
+  --sm-fs-28: 28px;
+  --sm-fs-40: 40px;
+
+  --sm-lh-body: 1.55;
+  --sm-lh-title: 1.2;
+
+  --sm-fw-regular: 400;
+  --sm-fw-medium: 500;
+  --sm-fw-semibold: 600;
+  --sm-fw-bold: 700;
+
+  --sm-tracking-title: -0.02em;
+  --sm-tracking-caps: 0.16em;
+
+  /* ============ 间距 Space（4 的倍数） ============ */
+  --sm-sp-1: 4px;
+  --sm-sp-2: 8px;
+  --sm-sp-3: 12px;
+  --sm-sp-4: 16px;
+  --sm-sp-5: 20px;
+  --sm-sp-6: 24px;
+  --sm-sp-7: 32px;
+  --sm-sp-8: 40px;
+  --sm-sp-9: 48px;
+  --sm-sp-10: 64px;
+
+  /* ============ 圆角 Radius（锐利：2/4/6） ============ */
+  --sm-r-control: 2px;
+  --sm-r-card: 4px;
+  --sm-r-panel: 6px;
+  --sm-r-pill: 2px;
+
+  /* ============ 阴影 Shadow（贴地，不悬浮） ============ */
+  --sm-shadow-1: 0 1px 0 rgba(0, 0, 0, 0.8);
+  --sm-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --sm-shadow-3: 0 20px 60px rgba(0, 0, 0, 0.7);
+  --sm-focus-ring: 0 0 0 1px var(--sm-gold), 0 0 0 3px var(--sm-gold-glow);
+
+  /* ============ 动效 Motion（快、准、不拖） ============ */
+  --sm-dur-micro: 90ms;
+  --sm-dur-hover: 120ms;
+  --sm-dur-enter: 180ms;
+  --sm-dur-page: 220ms;
+  --sm-dur-panel: 260ms;
+  --sm-stagger: 24ms;
+
+  --sm-ease: cubic-bezier(0.2, 0, 0, 1);
+  --sm-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --sm-ease-glass: cubic-bezier(0.2, 0, 0, 1);
+
+  /* 弹簧只用于开关与拖拽，参数更硬 */
+  --sm-spring-stiffness: 340;
+  --sm-spring-damping: 34;
+  --sm-spring-mass: 0.8;
+
+  /* ============ 噪点 Noise（2%–3%） ============ */
+  --sm-noise-opacity: 0.025;
+  --sm-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+
+  /* ============ 层级 Z ============ */
+  --sm-z-sticky: 10;
+  --sm-z-overlay: 100;
+  --sm-z-modal: 200;
+  --sm-z-toast: 300;
+
+  /* ============ 主题相关语义量（避免在组件 CSS 里写死颜色） ============ */
+  --sm-window-border: rgba(255, 255, 255, 0.06);
+  --sm-input-bg: #0b0b0b;
+  --sm-inset-bg: #151515;
+  --sm-page-bg: #060606;
+  --sm-track: rgba(255, 255, 255, 0.07);
+  --sm-hover-1: rgba(255, 255, 255, 0.025);
+  --sm-hover-2: rgba(255, 255, 255, 0.04);
+  --sm-hover-3: rgba(255, 255, 255, 0.05);
+  --sm-hover-4: rgba(255, 255, 255, 0.06);
+  --sm-hover-5: rgba(255, 255, 255, 0.008);
+  --sm-line-hover: rgba(255, 255, 255, 0.18);
+  --sm-line-hover-strong: rgba(255, 255, 255, 0.28);
+  --sm-gold-a04: rgba(201, 162, 39, 0.04);
+  --sm-gold-a045: rgba(201, 162, 39, 0.045);
+  --sm-gold-a07: rgba(201, 162, 39, 0.07);
+  --sm-gold-a08: rgba(201, 162, 39, 0.08);
+  --sm-danger-line: rgba(169, 74, 69, 0.42);
+  --sm-danger-line-2: rgba(169, 74, 69, 0.38);
+  --sm-overlay: rgba(0, 0, 0, 0.45);
+  --sm-overlay-strong: rgba(0, 0, 0, 0.55);
+  --sm-panel-shadow: -16px 0 40px rgba(0, 0, 0, 0.35);
+  --sm-scrollbar: #1c1c1c;
+  --sm-scrollbar-hover: #262626;
+  --sm-close-hover-bg: #8c1f1a;
+  --sm-close-hover-fg: #fff;
+  --sm-on-gold: #050505;
+  --sm-check-fg: #050505;
+}
+
+/*
+ * 白昼模式 · v0.4
+ * 只覆盖颜色相关令牌；字体、间距、圆角、动效完全复用，保持同一套版式。
+ * 亮底上金色压深以保证对比度，仍然只做描边与文字，不做面。
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --sm-bg: #f6f6f4;
+  --sm-bg-raised: #ffffff;
+  --sm-surface-1: #ffffff;
+  --sm-surface-2: #f0f0ed;
+  --sm-surface-3: #e7e7e3;
+
+  --sm-fg: #171717;
+  --sm-fg-2: #575757;
+  --sm-fg-3: #8a8a86;
+
+  --sm-line: rgba(0, 0, 0, 0.10);
+  --sm-line-strong: rgba(0, 0, 0, 0.20);
+
+  --sm-gold: #87660c;
+  --sm-gold-bright: #6b5008;
+  --sm-gold-deep: #b08c1c;
+  --sm-gold-line: rgba(135, 102, 12, 0.55);
+  --sm-gold-ghost: rgba(135, 102, 12, 0.07);
+  --sm-gold-glow: rgba(135, 102, 12, 0.18);
+
+  --sm-danger: #a32d2d;
+  --sm-danger-dim: rgba(163, 45, 45, 0.08);
+
+  --sm-glass-bg: rgba(255, 255, 255, 0.72);
+  --sm-glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --sm-glass-border: rgba(0, 0, 0, 0.10);
+  --sm-glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --sm-glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  --sm-shadow-1: 0 1px 0 rgba(0, 0, 0, 0.06);
+  --sm-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --sm-shadow-3: 0 20px 60px rgba(0, 0, 0, 0.18);
+  --sm-noise-opacity: 0.018;
+
+  --sm-window-border: rgba(0, 0, 0, 0.10);
+  --sm-input-bg: #ffffff;
+  --sm-inset-bg: #f0f0ed;
+  --sm-page-bg: #f2f2ef;
+  --sm-track: rgba(0, 0, 0, 0.09);
+  --sm-hover-1: rgba(0, 0, 0, 0.03);
+  --sm-hover-2: rgba(0, 0, 0, 0.05);
+  --sm-hover-3: rgba(0, 0, 0, 0.06);
+  --sm-hover-4: rgba(0, 0, 0, 0.07);
+  --sm-hover-5: rgba(0, 0, 0, 0.015);
+  --sm-line-hover: rgba(0, 0, 0, 0.24);
+  --sm-line-hover-strong: rgba(0, 0, 0, 0.34);
+  --sm-gold-a04: rgba(135, 102, 12, 0.06);
+  --sm-gold-a045: rgba(135, 102, 12, 0.06);
+  --sm-gold-a07: rgba(135, 102, 12, 0.09);
+  --sm-gold-a08: rgba(135, 102, 12, 0.10);
+  --sm-danger-line: rgba(163, 45, 45, 0.45);
+  --sm-danger-line-2: rgba(163, 45, 45, 0.42);
+  --sm-overlay: rgba(0, 0, 0, 0.28);
+  --sm-overlay-strong: rgba(0, 0, 0, 0.32);
+  --sm-panel-shadow: -16px 0 40px rgba(0, 0, 0, 0.12);
+  --sm-scrollbar: #cfcfca;
+  --sm-scrollbar-hover: #b6b6b0;
+  --sm-close-hover-bg: #8c1f1a;
+  --sm-close-hover-fg: #ffffff;
+  --sm-on-gold: #ffffff;
+  --sm-check-fg: #ffffff;
+}
+
+/* 低性能降级 */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --sm-glass-blur: 6px;
+    --sm-glass-bg: rgba(8, 8, 8, 0.94);
+    --sm-glass-sat: 100%;
+  }
+  :root[data-theme="light"] {
+    --sm-glass-bg: rgba(255, 255, 255, 0.96);
+  }
+}
+
+/* 减少动态效果 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sm-dur-micro: 1ms;
+    --sm-dur-hover: 1ms;
+    --sm-dur-enter: 1ms;
+    --sm-dur-page: 1ms;
+    --sm-dur-panel: 1ms;
+    --sm-stagger: 0ms;
+  }
+}
