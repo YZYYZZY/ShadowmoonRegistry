@@ -367,4 +367,14 @@ export const BACKEND_EN: Dict = {
   "服务返回了无法解析的内容": "The service returned unparsable content",
   "免费额度已用完": "Free quota exhausted",
   "网络请求失败：": "Network request failed: ",
+
+  // Zip 后端
+  "文件不存在": "File not found",
+  "不是支持的压缩格式": "Unsupported archive format",
+  "无法打开：": "Cannot open: ",
+  "读取失败：": "Read failed: ",
+  "创建目录失败：": "Cannot create folder: ",
+  "写入失败：": "Write failed: ",
+  "目录不可用：": "Folder unavailable: ",
+  "压缩包路径不安全：": "Unsafe archive path: ",
 };

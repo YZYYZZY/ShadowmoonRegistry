@@ -54,7 +54,7 @@
       "channel": "dev",
       "entry": "zip.exe",
       "size": 0,
-      "updatedAt": "2026-10-31",
+      "updatedAt": "2026-11-15",
       "status": "planned",
       "capabilities": ["open", "drop", "batch", "preview"]
     },
