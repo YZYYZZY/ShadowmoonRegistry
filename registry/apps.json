@@ -139,7 +139,8 @@
         "ab-loop",
         "snapshot",
         "stream-handoff",
-        "subtitle-auto"
+        "subtitle-auto",
+        "bus"
       ]
     },
     {
