@@ -145,7 +145,7 @@
       "shortName": "Photo",
       "tagline": "大图秒开，看图不打断",
       "category": "media",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "channel": "dev",
       "entry": "photo.exe",
       "size": 0,
@@ -155,9 +155,13 @@
         "open",
         "browse",
         "zoom",
+        "fit-modes",
+        "sort",
         "info",
         "slideshow",
-        "rotate"
+        "rotate",
+        "copy-path",
+        "virtual-strip"
       ]
     },
     {
@@ -166,7 +170,7 @@
       "shortName": "Rename",
       "tagline": "批量改名，先看再改",
       "category": "file",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "channel": "dev",
       "entry": "rename.exe",
       "size": 0,
@@ -175,8 +179,13 @@
       "capabilities": [
         "batch-rename",
         "pattern",
+        "find-replace",
+        "regex",
         "preview",
-        "undo"
+        "sort-numbering",
+        "multi-undo",
+        "presets",
+        "ext-case"
       ]
     }
   ]
