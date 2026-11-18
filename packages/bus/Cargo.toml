@@ -1,0 +1,13 @@
+[package]
+name = "shadowmoon-bus"
+version = "0.1.0"
+description = "Shadowmoon 本地协作总线：事件发布 / 订阅 / 在线应用"
+authors = ["Shadowmoon"]
+edition = "2021"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+serde_json = "1"

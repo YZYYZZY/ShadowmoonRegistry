@@ -18,7 +18,8 @@
         "launch",
         "recent",
         "settings",
-        "deep-link"
+        "deep-link",
+        "bus"
       ]
     },
     {
@@ -113,7 +114,8 @@
         "http-range",
         "access-code",
         "qrcode",
-        "auto-share"
+        "auto-share",
+        "bus"
       ]
     },
     {
@@ -241,6 +243,103 @@
         "groups",
         "import-endpoints",
         "history"
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Shadowmoon Tools",
+      "shortName": "Tools",
+      "tagline": "小工具集合，一屏够用",
+      "category": "utility",
+      "version": "0.0.0",
+      "channel": "dev",
+      "entry": "tools.exe",
+      "size": 0,
+      "updatedAt": "2026-11-18",
+      "status": "planned",
+      "capabilities": [
+        "color-picker",
+        "screenshot",
+        "qrcode",
+        "hash",
+        "convert",
+        "json"
+      ]
+    },
+    {
+      "id": "desk",
+      "name": "Shadowmoon Desk",
+      "shortName": "Desk",
+      "tagline": "桌面分区，自动归位",
+      "category": "desktop",
+      "version": "0.0.0",
+      "channel": "dev",
+      "entry": "desk.exe",
+      "size": 0,
+      "updatedAt": "2026-11-18",
+      "status": "planned",
+      "capabilities": [
+        "desktop",
+        "zones",
+        "auto-sort",
+        "drag"
+      ]
+    },
+    {
+      "id": "dock",
+      "name": "Shadowmoon Dock",
+      "shortName": "Dock",
+      "tagline": "停靠栏，常用一键到",
+      "category": "desktop",
+      "version": "0.0.0",
+      "channel": "dev",
+      "entry": "dock.exe",
+      "size": 0,
+      "updatedAt": "2026-11-18",
+      "status": "planned",
+      "capabilities": [
+        "dock",
+        "pinned",
+        "recent",
+        "launch"
+      ]
+    },
+    {
+      "id": "island",
+      "name": "Shadowmoon Island",
+      "shortName": "Island",
+      "tagline": "顶部小岛，进度与媒体常驻",
+      "category": "desktop",
+      "version": "0.0.0",
+      "channel": "dev",
+      "entry": "island.exe",
+      "size": 0,
+      "updatedAt": "2026-11-18",
+      "status": "planned",
+      "capabilities": [
+        "island",
+        "media",
+        "progress",
+        "notify"
+      ]
+    },
+    {
+      "id": "todo",
+      "name": "Shadowmoon Todo",
+      "shortName": "Todo",
+      "tagline": "待办快速捕获，今日专注",
+      "category": "productivity",
+      "version": "0.0.0",
+      "channel": "dev",
+      "entry": "todo.exe",
+      "size": 0,
+      "updatedAt": "2026-11-18",
+      "status": "planned",
+      "capabilities": [
+        "todo",
+        "quick-capture",
+        "projects",
+        "today"
       ]
     }
   ]
