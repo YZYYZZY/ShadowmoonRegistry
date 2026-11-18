@@ -330,17 +330,18 @@
       "shortName": "Todo",
       "tagline": "待办快速捕获，今日专注",
       "category": "productivity",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "channel": "dev",
       "entry": "todo.exe",
       "size": 0,
       "updatedAt": "2026-11-18",
-      "status": "planned",
+      "status": "dev",
       "capabilities": [
         "todo",
         "quick-capture",
         "projects",
-        "today"
+        "today",
+        "bus"
       ]
     }
   ]
