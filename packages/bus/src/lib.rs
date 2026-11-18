@@ -539,6 +539,59 @@ impl Client {
             .and_then(|v| serde_json::from_value(v.get("peers").cloned().unwrap_or(json!([]))).ok())
             .unwrap_or_default()
     }
+
+    /// 命令：既不是发给某应用，也不是纯广播——它带着 `cmd`、可选 `args` 和回执地址
+    /// `replyTo`，走同一套事件流。收到命令方用 `Client::reply()` 应答。
+    ///
+    /// 返回 `(request_id, event_id)`：`request_id` 由发起方分配、用于回执对齐，
+    /// 传给 `await_reply(request_id, …)`；`event_id` 是事件流里的序号。
+    pub fn send(&self, to: &str, cmd: &str, args: Value) -> Option<(u64, u64)> {
+        let request_id = self.next_request_id();
+        let data = json!({ "cmd": cmd, "args": args, "replyTo": self.app, "requestId": request_id });
+        let id = self.publish(&format!("cmd.{to}"), data)?;
+        Some((request_id, id))
+    }
+
+    /// 应答某条命令。`reply_to` 是对方在命令里给的回执地址（对方 app id），
+    /// `request` 是发起方在命令 data 里给的 `requestId`，原样回传以对齐。
+    pub fn reply(&self, reply_to: &str, request: u64, ok: bool, data: Value) -> Option<u64> {
+        let payload = json!({ "replyTo": self.app, "request": request, "ok": ok, "data": data });
+        self.publish(&format!("reply.{reply_to}"), payload)
+    }
+
+    /// 发起方等待 `request` 的回执。`wait_ms` 决定最长等多久（0 表示只检查已有事件）。
+    /// 返回第一个匹配的回执 `(ok, data)`；等不到返回 None。
+    /// 长轮询会阻塞，建议放在独立线程调用，避免卡住主线程。
+    pub fn await_reply(&self, request: u64, wait_ms: u64) -> Option<(bool, Value)> {
+        let topic = format!("reply.{}", self.app);
+        let deadline = now_ms() + wait_ms;
+        let mut since = 0u64;
+        loop {
+            let (events, next) = self.poll_with(since, 0);
+            for ev in events {
+                if ev.topic == topic {
+                    if let Some(req) = ev.data.get("request").and_then(|v| v.as_u64()) {
+                        if req == request {
+                            let ok = ev.data.get("ok").and_then(|v| v.as_bool()).unwrap_or(false);
+                            return Some((ok, ev.data.get("data").cloned().unwrap_or(json!(null))));
+                        }
+                    }
+                }
+            }
+            since = next.max(since);
+            if now_ms() >= deadline {
+                return None;
+            }
+            thread::sleep(Duration::from_millis(100));
+        }
+    }
+
+    /// 命令请求 id：进程内单调自增，足够本机区分并发命令。
+    fn next_request_id(&self) -> u64 {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static COUNTER: AtomicU64 = AtomicU64::new(1);
+        COUNTER.fetch_add(1, Ordering::Relaxed)
+    }
 }
 
 /// 从未结束的日志里读最近 n 条（宿主启动时回放 / 无宿主时兜底）。
@@ -658,6 +711,55 @@ mod tests {
         // 再拉一次没有新事件
         let (empty, _) = client.poll_with(next, 250);
         assert!(empty.is_empty());
+    }
+
+    #[test]
+    fn command_request_reply_roundtrip() {
+        let (_g, _dir) = temp_dir("command");
+        let host = Host::start_in("hub", "Hub", 0..=0).unwrap();
+        fs::write(port_path(), host.port().to_string()).unwrap();
+        fs::write(token_path(), host.token()).unwrap();
+
+        let hub = Client::new("hub", "Hub", &[]);
+        let drop = Client::new("drop", "Drop", &["transfer"]);
+
+        // 在后台线程模拟 Drop 收到命令并应答
+        let drop_bg = drop.clone();
+        let handler = thread::spawn(move || {
+            let (events, _) = drop_bg.poll(0);
+            for ev in events {
+                if ev.topic == "cmd.drop" {
+                    let request = ev.data.get("requestId").and_then(|v| v.as_u64()).unwrap_or(0);
+                    let reply_to = ev.data.get("replyTo").and_then(|v| v.as_str()).unwrap_or("hub");
+                    drop_bg.reply(reply_to, request, true, json!({ "saved": 3 }));
+                }
+            }
+        });
+
+        // Hub 发起命令，返回 (request_id, event_id)
+        let (request_id, _event_id) = hub
+            .send("drop", "open", json!({ "dir": "C:/in" }))
+            .expect("命令应发出");
+
+        let _ = handler.join();
+
+        // 等回执：topic = reply.hub，request = request_id
+        let (ok, data) = hub.await_reply(request_id, 2000).expect("应收到回执");
+        assert!(ok);
+        assert_eq!(data["saved"], 3);
+    }
+
+    #[test]
+    fn command_without_target_times_out() {
+        let (_g, _dir) = temp_dir("command-timeout");
+        let host = Host::start_in("hub", "Hub", 0..=0).unwrap();
+        fs::write(port_path(), host.port().to_string()).unwrap();
+        fs::write(token_path(), host.token()).unwrap();
+
+        let hub = Client::new("hub", "Hub", &[]);
+        // 无人应答，短等待后应返回 None（而不是死等或 panic）
+        let result = hub.await_reply(99, 300);
+        assert!(result.is_none());
     }
 
     #[test]
