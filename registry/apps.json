@@ -120,19 +120,23 @@
       "id": "player",
       "name": "Shadowmoon Player",
       "shortName": "Player",
-      "tagline": "打开即播，记忆进度",
+      "tagline": "打开即播，进度不忘",
       "category": "media",
       "version": "0.1.0",
       "channel": "dev",
       "entry": "player.exe",
       "size": 0,
-      "updatedAt": "2026-10-31",
+      "updatedAt": "2026-11-18",
       "status": "planned",
       "capabilities": [
         "open",
         "resume",
         "playlist",
-        "shortcuts"
+        "shortcuts",
+        "subtitles",
+        "ab-loop",
+        "snapshot",
+        "stream-handoff"
       ]
     },
     {
