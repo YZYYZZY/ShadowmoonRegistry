@@ -220,6 +220,28 @@
         "smart-threads",
         "adaptive-chunks"
       ]
+    },
+    {
+      "id": "node",
+      "name": "Shadowmoon Node",
+      "shortName": "Node",
+      "tagline": "节点在不在线，一眼看穿",
+      "category": "tool",
+      "version": "0.1.0",
+      "channel": "dev",
+      "entry": "node.exe",
+      "size": 0,
+      "updatedAt": "2026-11-18",
+      "status": "planned",
+      "capabilities": [
+        "tcp-probe",
+        "latency",
+        "batch-check",
+        "auto-check",
+        "groups",
+        "import-endpoints",
+        "history"
+      ]
     }
   ]
 }
