@@ -122,7 +122,7 @@
       "shortName": "Player",
       "tagline": "打开即播，进度不忘",
       "category": "media",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "channel": "dev",
       "entry": "player.exe",
       "size": 0,
@@ -136,7 +136,8 @@
         "subtitles",
         "ab-loop",
         "snapshot",
-        "stream-handoff"
+        "stream-handoff",
+        "subtitle-auto"
       ]
     },
     {
@@ -186,6 +187,29 @@
         "multi-undo",
         "presets",
         "ext-case"
+      ]
+    },
+    {
+      "id": "downloader",
+      "name": "Shadowmoon Downloader",
+      "shortName": "Downloader",
+      "tagline": "分片多连，断了接着下",
+      "category": "tool",
+      "version": "0.1.0",
+      "channel": "dev",
+      "entry": "downloader.exe",
+      "size": 0,
+      "updatedAt": "2026-11-18",
+      "status": "planned",
+      "capabilities": [
+        "http",
+        "multi-connection",
+        "ranges",
+        "resume",
+        "pause",
+        "batch-urls",
+        "clipboard",
+        "speed"
       ]
     }
   ]
