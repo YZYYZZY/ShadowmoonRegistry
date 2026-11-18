@@ -122,7 +122,7 @@
       "shortName": "Player",
       "tagline": "打开即播，进度不忘",
       "category": "media",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "channel": "dev",
       "entry": "player.exe",
       "size": 0,
@@ -143,19 +143,40 @@
       "id": "photo",
       "name": "Shadowmoon Photo",
       "shortName": "Photo",
-      "tagline": "大图秒开，浏览不打断",
+      "tagline": "大图秒开，看图不打断",
       "category": "media",
       "version": "0.1.0",
       "channel": "dev",
       "entry": "photo.exe",
       "size": 0,
-      "updatedAt": "2026-10-31",
+      "updatedAt": "2026-11-18",
       "status": "planned",
       "capabilities": [
         "open",
         "browse",
         "zoom",
-        "info"
+        "info",
+        "slideshow",
+        "rotate"
+      ]
+    },
+    {
+      "id": "rename",
+      "name": "Shadowmoon Rename",
+      "shortName": "Rename",
+      "tagline": "批量改名，先看再改",
+      "category": "file",
+      "version": "0.1.0",
+      "channel": "dev",
+      "entry": "rename.exe",
+      "size": 0,
+      "updatedAt": "2026-11-18",
+      "status": "planned",
+      "capabilities": [
+        "batch-rename",
+        "pattern",
+        "preview",
+        "undo"
       ]
     }
   ]
