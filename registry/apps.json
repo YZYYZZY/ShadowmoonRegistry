@@ -96,7 +96,7 @@
       "shortName": "Drop",
       "tagline": "拖拽即发送，局域网直传",
       "category": "file",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "channel": "dev",
       "entry": "drop.exe",
       "size": 0,
@@ -110,7 +110,10 @@
         "transfer",
         "progress",
         "stream",
-        "http-range"
+        "http-range",
+        "access-code",
+        "qrcode",
+        "auto-share"
       ]
     },
     {
