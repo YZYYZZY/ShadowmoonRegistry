@@ -384,4 +384,6 @@ export const BACKEND_EN: Dict = {
   "压缩包内没有": "Not in archive: ",
   "路径不存在": "Path not found",
   "无法读取": "Cannot read",
+  "条目不存在": "Entry not found",
+  "这是文件夹": "This is a folder",
 };

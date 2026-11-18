@@ -48,15 +48,15 @@
       "id": "zip",
       "name": "Shadowmoon Zip",
       "shortName": "Zip",
-      "tagline": "拖入即解压，拖出即打包",
+      "tagline": "乱码自动修复，解压前先体检",
       "category": "file",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "channel": "dev",
       "entry": "zip.exe",
       "size": 0,
       "updatedAt": "2026-11-18",
       "status": "planned",
-      "capabilities": ["open", "drop", "batch", "preview", "compress", "progress", "verify"]
+      "capabilities": ["open", "drop", "batch", "preview", "compress", "progress", "verify", "encoding-fix", "smart-extract", "safety-scan"]
     },
     {
       "id": "drop",
