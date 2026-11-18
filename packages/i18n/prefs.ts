@@ -377,4 +377,11 @@ export const BACKEND_EN: Dict = {
   "写入失败：": "Write failed: ",
   "目录不可用：": "Folder unavailable: ",
   "压缩包路径不安全：": "Unsafe archive path: ",
+  "已取消": "Cancelled",
+  "没有要压缩的内容": "Nothing to compress",
+  "源路径不存在：": "Source path not found: ",
+  "无法创建压缩包：": "Cannot create archive: ",
+  "压缩包内没有": "Not in archive: ",
+  "路径不存在": "Path not found",
+  "无法读取": "Cannot read",
 };
