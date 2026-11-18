@@ -193,9 +193,9 @@
       "id": "downloader",
       "name": "Shadowmoon Downloader",
       "shortName": "Downloader",
-      "tagline": "分片多连，断了接着下",
+      "tagline": "分片多连、限速排队、断点续传",
       "category": "tool",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "channel": "dev",
       "entry": "downloader.exe",
       "size": 0,
@@ -208,7 +208,13 @@
         "resume",
         "pause",
         "batch-urls",
-        "clipboard",
+        "import-links",
+        "clipboard-watch",
+        "speed-limit",
+        "queue",
+        "categories",
+        "auto-retry",
+        "after-done",
         "speed"
       ]
     }
