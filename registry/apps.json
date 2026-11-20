@@ -328,9 +328,9 @@
       "id": "todo",
       "name": "Shadowmoon Todo",
       "shortName": "Todo",
-      "tagline": "待办快速捕获，今日专注",
+      "tagline": "快速捕获、行内编辑、今日专注",
       "category": "productivity",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "channel": "dev",
       "entry": "todo.exe",
       "size": 0,
@@ -341,7 +341,10 @@
         "quick-capture",
         "projects",
         "today",
-        "bus"
+        "bus",
+        "inline-edit",
+        "due-date",
+        "search"
       ]
     }
   ]
