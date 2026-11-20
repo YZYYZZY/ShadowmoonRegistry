@@ -309,9 +309,9 @@
       "id": "island",
       "name": "Shadowmoon Island",
       "shortName": "Island",
-      "tagline": "顶部四态小岛：媒体、事件、待办常驻",
+      "tagline": "顶部四态小岛：媒体、天气、性能、事件",
       "category": "desktop",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "channel": "dev",
       "entry": "island.exe",
       "size": 0,
@@ -326,7 +326,9 @@
         "smtc",
         "passthrough",
         "hover-states",
-        "bus"
+        "bus",
+        "weather",
+        "sysmon"
       ]
     },
     {
