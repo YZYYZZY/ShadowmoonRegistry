@@ -250,21 +250,25 @@
       "id": "tools",
       "name": "Shadowmoon Tools",
       "shortName": "Tools",
-      "tagline": "小工具集合，一屏够用",
+      "tagline": "六件小工具：JSON、哈希、编解码、换算、时间戳、取色",
       "category": "utility",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "channel": "dev",
       "entry": "tools.exe",
       "size": 0,
-      "updatedAt": "2026-11-18",
-      "status": "planned",
+      "updatedAt": "2026-11-22",
+      "status": "dev",
       "capabilities": [
         "color-picker",
         "screenshot",
         "qrcode",
         "hash",
         "convert",
-        "json"
+        "json",
+        "json-format",
+        "codec",
+        "timestamp",
+        "bus"
       ]
     },
     {
