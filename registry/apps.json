@@ -294,19 +294,22 @@
       "id": "dock",
       "name": "Shadowmoon Dock",
       "shortName": "Dock",
-      "tagline": "停靠栏，常用一键到",
+      "tagline": "底部停靠栏：枚举窗口、一键切换",
       "category": "desktop",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "channel": "dev",
       "entry": "dock.exe",
       "size": 0,
-      "updatedAt": "2026-11-18",
-      "status": "planned",
+      "updatedAt": "2026-11-27",
+      "status": "dev",
       "capabilities": [
         "dock",
         "pinned",
         "recent",
-        "launch"
+        "launch",
+        "window-enum",
+        "window-activate",
+        "bus"
       ]
     },
     {
