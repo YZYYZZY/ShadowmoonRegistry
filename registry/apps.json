@@ -294,9 +294,9 @@
       "id": "dock",
       "name": "Shadowmoon Dock",
       "shortName": "Dock",
-      "tagline": "底部停靠栏：枚举窗口、一键切换",
+      "tagline": "Nexus 风格底部停靠栏：鱼眼放大、倒影、窗口枚举",
       "category": "desktop",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "channel": "dev",
       "entry": "dock.exe",
       "size": 0,
@@ -309,7 +309,9 @@
         "launch",
         "window-enum",
         "window-activate",
-        "bus"
+        "bus",
+        "fisheye",
+        "reflection"
       ]
     },
     {
