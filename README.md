@@ -22,6 +22,9 @@
 | [Tools](https://github.com/YZYYZZY/ShadowmoonTools) | 六件小工具：JSON、哈希、编解码、换算、时间戳、取色 | 0.1.0 |
 | [Dock](https://github.com/YZYYZZY/ShadowmoonDock) | Nexus 风格停靠栏：真实图标、鱼眼放大、倒影 | 0.3.0 |
 
+命令行工具：[Shadowmoon Pkg](https://github.com/YZYYZZY/ShadowmoonPkg) —— 终端里
+`shadowmoon-pkg install <应用>`，与 Store 读同一份清单。
+
 ## 架构
 
 ```
