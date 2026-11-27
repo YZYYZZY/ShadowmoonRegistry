@@ -294,9 +294,9 @@
       "id": "dock",
       "name": "Shadowmoon Dock",
       "shortName": "Dock",
-      "tagline": "Nexus 风格底部停靠栏：鱼眼放大、倒影、窗口枚举",
+      "tagline": "Nexus 风格停靠栏：真实图标、鱼眼放大、倒影",
       "category": "desktop",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "channel": "dev",
       "entry": "dock.exe",
       "size": 0,
@@ -311,7 +311,8 @@
         "window-activate",
         "bus",
         "fisheye",
-        "reflection"
+        "reflection",
+        "real-icons"
       ]
     },
     {
