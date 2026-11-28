@@ -1,0 +1,32 @@
+{
+  "updatedAt": "2026-11-28",
+  "note": "安装包托管在 pan.ezv.cc，匿名下载地址 https://pan.ezv.cc/d/{fileId}",
+  "releases": {
+    "Shadowmoon Todo_0.2.0_x64-setup.exe": {
+      "app": "todo",
+      "version": "0.2.0",
+      "file": "Shadowmoon Todo_0.2.0_x64-setup.exe",
+      "size": 6012667,
+      "sha256": "4484f2aa35a6a1837c9a2f650f3ee368515b70f021e8465d737865d4dd285f20",
+      "fileId": "f1b85a5a6284813921560a324624c729",
+      "downloadUrl": "https://pan.ezv.cc/d/f1b85a5a6284813921560a324624c729",
+      "shareUrl": "https://pan.ezv.cc/f/f1b85a5a6284813921560a324624c729",
+      "status": "published",
+      "visibility": "hidden",
+      "uploadedAt": "2026-11-28"
+    },
+    "Shadowmoon Hub_0.1.0_x64-setup.exe": {
+      "app": "hub",
+      "version": "0.1.0",
+      "file": "Shadowmoon Hub_0.1.0_x64-setup.exe",
+      "size": 6387244,
+      "sha256": "31cf1de3b48e0c296afe47e09c2d1f4b440816e010840d601226587c0a4a4aaf",
+      "fileId": "042b628911795d8f524016212a5d1d28",
+      "downloadUrl": "https://pan.ezv.cc/d/042b628911795d8f524016212a5d1d28",
+      "shareUrl": "https://pan.ezv.cc/f/042b628911795d8f524016212a5d1d28",
+      "status": "published",
+      "uploadedAt": "2026-11-28",
+      "visibility": "public"
+    }
+  }
+}
