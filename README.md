@@ -21,6 +21,7 @@
 | [Island](https://github.com/YZYYZZY/ShadowmoonIsland) | 顶部四态小岛：媒体、天气、性能、事件 | 0.2.0 |
 | [Tools](https://github.com/YZYYZZY/ShadowmoonTools) | 六件小工具：JSON、哈希、编解码、换算、时间戳、取色 | 0.1.0 |
 | [Dock](https://github.com/YZYYZZY/ShadowmoonDock) | Nexus 风格停靠栏：真实图标、鱼眼放大、倒影 | 0.3.0 |
+| [Desk](https://github.com/YZYYZZY/ShadowmoonDesk) | 桌面格子层：一个格子映射一个真实文件夹 | 0.1.0 |
 
 命令行工具：[Shadowmoon Pkg](https://github.com/YZYYZZY/ShadowmoonPkg) —— 终端里
 `shadowmoon-pkg install <应用>`，与 Store 读同一份清单。

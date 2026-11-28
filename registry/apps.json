@@ -275,19 +275,20 @@
       "id": "desk",
       "name": "Shadowmoon Desk",
       "shortName": "Desk",
-      "tagline": "桌面分区，自动归位",
+      "tagline": "桌面格子层：一个格子映射一个真实文件夹",
       "category": "desktop",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "channel": "dev",
       "entry": "desk.exe",
       "size": 0,
-      "updatedAt": "2026-11-18",
-      "status": "planned",
+      "updatedAt": "2026-11-28",
+      "status": "dev",
       "capabilities": [
-        "desktop",
-        "zones",
-        "auto-sort",
-        "drag"
+        "desk",
+        "folder-map",
+        "file-grid",
+        "shell-icon",
+        "bus"
       ]
     },
     {
