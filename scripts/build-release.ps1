@@ -1,4 +1,4 @@
-# 批量打包 Shadowmoon 应用
+﻿# 批量打包 Shadowmoon 应用
 #
 # 为什么需要这个脚本：
 #   1. vite 构建前会清空 dist，文件数超 50 会被 safe-delete 守卫拦下
@@ -53,35 +53,41 @@ foreach ($name in $list) {
     }
 
     # 2. 打包
+    $stamp = Get-Date
     Push-Location $app
+    # npm 的普通 info 日志会走 stderr，PowerShell 5.1 会当成 NativeCommandError。
+    # 顶部是 Stop，这里必须临时降级，否则第一个 app 之后就整个脚本中断。
+    $eap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    $lines = New-Object System.Collections.ArrayList
     try {
-        $output = & npm run tauri build 2>&1
+        & npm run tauri build 2>&1 | ForEach-Object {
+            [void]$lines.Add($_)
+            Write-Output "  $_"
+        }
         $code = $LASTEXITCODE
     } finally {
+        $ErrorActionPreference = $eap
         Pop-Location
     }
     $sw.Stop()
 
-    if ($code -ne 0) {
-        Write-Output "[$name] 失败（$([int]$sw.Elapsed.TotalSeconds)s）"
-        $output | Select-Object -Last 6 | ForEach-Object { Write-Output "  $_" }
-        $results += [pscustomobject]@{ App = $name; Ok = $false; Size = 0; Path = "" }
-        continue
-    }
-
-    # 3. 找 NSIS 产物
+    # 3. 找 NSIS 产物：按修改时间判断本次是否新生成
+    #    不看 exit code——npm 的普通 info 输出走 stderr，PowerShell 5.1 下 $LASTEXITCODE 会误判
     $nsis = Join-Path $targetDir "release\bundle\nsis"
     $setup = Get-ChildItem $nsis -Filter "*.exe" -ErrorAction SilentlyContinue |
+        Where-Object { $_.LastWriteTime -ge $stamp } |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (-not $setup) {
-        Write-Output "[$name] 打包成功但找不到安装包"
+        Write-Output "[$name] 失败（$([int]$sw.Elapsed.TotalSeconds)s）exit=$code"
+        $lines | Select-Object -Last 8 | ForEach-Object { Write-Output "  $_" }
         $results += [pscustomobject]@{ App = $name; Ok = $false; Size = 0; Path = "" }
         continue
     }
 
-    # 4. 搬到 .release 并命名规范
-    $dest = Join-Path $outDir ("Shadowmoon{0}_{1}_x64-setup.exe" -f `
-        (Get-Culture).TextInfo.ToTitleCase($name), $(Get-Date -Format "yyyyMMdd"))
+    # 4. 搬到 .release，保留 Tauri 的原生命名（Shadowmoon Todo_0.2.0_x64-setup.exe）
+    #    自己拼名字会丢掉版本号，也让 pan-publish.py 的应用名匹配失效
+    $dest = Join-Path $outDir $setup.Name
     Copy-Item $setup.FullName $dest -Force
     $mb = [math]::Round($setup.Length / 1MB, 1)
     Write-Output "[$name] 完成  $mb MB  $([int]$sw.Elapsed.TotalSeconds)s"

@@ -35,22 +35,40 @@ CTX = ssl.create_default_context()
 CTX.check_hostname = False
 CTX.verify_mode = ssl.CERT_NONE
 
+# 必须绕开系统代理：本机代理对 POST 会返回 502（GET 却正常），
+# 直连则完全正常。ProxyHandler({}) 表示不使用任何代理。
+OPENER = urllib.request.build_opener(
+    urllib.request.ProxyHandler({}),
+    urllib.request.HTTPSHandler(context=CTX),
+)
+
 
 def _call(method: str, path: str, *, data: bytes | None = None, ctype: str | None = None,
-          timeout: int = 180) -> dict:
+          timeout: int = 180, retries: int = 4) -> dict:
     key = os.environ.get("PAN_KEY")
     if not key:
         raise SystemExit("缺少环境变量 PAN_KEY")
     headers = {"Authorization": f"Bearer {key}", "User-Agent": UA, "Accept": "application/json"}
     if ctype:
         headers["Content-Type"] = ctype
-    req = urllib.request.Request(BASE + path, data=data, headers=headers, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
-            body = r.read().decode("utf-8", "replace")
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"{method} {path} -> HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]}")
-    return json.loads(body)
+
+    last: Exception | None = None
+    for attempt in range(retries):
+        req = urllib.request.Request(BASE + path, data=data, headers=headers, method=method)
+        try:
+            with OPENER.open(req, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8", "replace"))
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:200]
+            # 4xx 是业务错误（审核中、权限不足），重试没意义
+            if 400 <= e.code < 500:
+                raise RuntimeError(f"{method} {path} -> HTTP {e.code}: {detail}")
+            last = RuntimeError(f"HTTP {e.code}: {detail}")
+        except Exception as e:  # 代理 502、连接超时，这类值得重试
+            last = e
+        if attempt < retries - 1:
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"{method} {path} 重试 {retries} 次仍失败：{last}")
 
 
 def sha256_of(path: Path) -> str:
@@ -150,7 +168,12 @@ def publish() -> None:
 
         mb = f.stat().st_size / 1024 / 1024
         print(f"上传 {f.name}  {mb:.1f} MB ...", flush=True)
-        info = upload(f)
+        try:
+            info = upload(f)
+        except Exception as e:
+            # 单个文件失败不该中断整批
+            print(f"  失败：{str(e)[:180]}")
+            continue
         doc["releases"][f.name] = {
             "app": app["id"],
             "version": app["version"],

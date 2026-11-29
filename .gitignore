@@ -21,3 +21,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 批量打包的共享 target 与安装包产物
+.build-target/
+.release/
