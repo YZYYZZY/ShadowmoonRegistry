@@ -37,8 +37,9 @@
       "fileId": "fc8f572c49835c0ad9fb70377cfe56eb",
       "downloadUrl": "https://pan.ezv.cc/d/fc8f572c49835c0ad9fb70377cfe56eb",
       "shareUrl": "https://pan.ezv.cc/f/fc8f572c49835c0ad9fb70377cfe56eb",
-      "status": "reviewing",
-      "uploadedAt": "2026-11-29"
+      "status": "published",
+      "uploadedAt": "2026-11-29",
+      "visibility": "public"
     },
     "Shadowmoon Downloader_0.4.0_x64-setup.exe": {
       "app": "downloader",
@@ -49,8 +50,9 @@
       "fileId": "f9d5f4a16491ef9468d21f4adf6eb904",
       "downloadUrl": "https://pan.ezv.cc/d/f9d5f4a16491ef9468d21f4adf6eb904",
       "shareUrl": "https://pan.ezv.cc/f/f9d5f4a16491ef9468d21f4adf6eb904",
-      "status": "reviewing",
-      "uploadedAt": "2026-11-29"
+      "status": "published",
+      "uploadedAt": "2026-11-29",
+      "visibility": "public"
     },
     "Shadowmoon Drop_0.3.0_x64-setup.exe": {
       "app": "drop",
@@ -61,8 +63,9 @@
       "fileId": "966e563d7a34f749fd98815e411f6d08",
       "downloadUrl": "https://pan.ezv.cc/d/966e563d7a34f749fd98815e411f6d08",
       "shareUrl": "https://pan.ezv.cc/f/966e563d7a34f749fd98815e411f6d08",
-      "status": "reviewing",
-      "uploadedAt": "2026-11-29"
+      "status": "published",
+      "uploadedAt": "2026-11-29",
+      "visibility": "public"
     },
     "Shadowmoon Hub_0.1.1_x64-setup.exe": {
       "app": "hub",
@@ -73,8 +76,9 @@
       "fileId": "82a93239bb71334c9afbbea23629f55e",
       "downloadUrl": "https://pan.ezv.cc/d/82a93239bb71334c9afbbea23629f55e",
       "shareUrl": "https://pan.ezv.cc/f/82a93239bb71334c9afbbea23629f55e",
-      "status": "reviewing",
-      "uploadedAt": "2026-11-29"
+      "status": "published",
+      "uploadedAt": "2026-11-29",
+      "visibility": "public"
     },
     "Shadowmoon Island_0.1.0_x64-setup.exe": {
       "app": "island",
@@ -85,8 +89,9 @@
       "fileId": "3266aaebd9dd5a3af6888a1275fb362c",
       "downloadUrl": "https://pan.ezv.cc/d/3266aaebd9dd5a3af6888a1275fb362c",
       "shareUrl": "https://pan.ezv.cc/f/3266aaebd9dd5a3af6888a1275fb362c",
-      "status": "reviewing",
-      "uploadedAt": "2026-11-29"
+      "status": "published",
+      "uploadedAt": "2026-11-29",
+      "visibility": "public"
     },
     "Shadowmoon Photo_0.2.0_x64-setup.exe": {
       "app": "photo",
@@ -97,8 +102,9 @@
       "fileId": "da13bf94fe25b06010ce666643620441",
       "downloadUrl": "https://pan.ezv.cc/d/da13bf94fe25b06010ce666643620441",
       "shareUrl": "https://pan.ezv.cc/f/da13bf94fe25b06010ce666643620441",
-      "status": "reviewing",
-      "uploadedAt": "2026-11-29"
+      "status": "published",
+      "uploadedAt": "2026-11-29",
+      "visibility": "public"
     },
     "Shadowmoon Player_0.2.1_x64-setup.exe": {
       "app": "player",
@@ -109,8 +115,9 @@
       "fileId": "a6089112f51e80d78ac4243c80ed08d9",
       "downloadUrl": "https://pan.ezv.cc/d/a6089112f51e80d78ac4243c80ed08d9",
       "shareUrl": "https://pan.ezv.cc/f/a6089112f51e80d78ac4243c80ed08d9",
-      "status": "reviewing",
-      "uploadedAt": "2026-11-29"
+      "status": "published",
+      "uploadedAt": "2026-11-29",
+      "visibility": "public"
     },
     "Shadowmoon Rename_0.2.0_x64-setup.exe": {
       "app": "rename",
@@ -121,8 +128,9 @@
       "fileId": "abbb030a8a3aff9e741fa92ae0deb71a",
       "downloadUrl": "https://pan.ezv.cc/d/abbb030a8a3aff9e741fa92ae0deb71a",
       "shareUrl": "https://pan.ezv.cc/f/abbb030a8a3aff9e741fa92ae0deb71a",
-      "status": "reviewing",
-      "uploadedAt": "2026-11-29"
+      "status": "published",
+      "uploadedAt": "2026-11-29",
+      "visibility": "public"
     },
     "Shadowmoon Store_0.1.0_x64-setup.exe": {
       "app": "store",
@@ -133,8 +141,9 @@
       "fileId": "4a35371b82815e1c81082e1b0672770c",
       "downloadUrl": "https://pan.ezv.cc/d/4a35371b82815e1c81082e1b0672770c",
       "shareUrl": "https://pan.ezv.cc/f/4a35371b82815e1c81082e1b0672770c",
-      "status": "reviewing",
-      "uploadedAt": "2026-11-29"
+      "status": "published",
+      "uploadedAt": "2026-11-29",
+      "visibility": "public"
     },
     "Shadowmoon Tools_0.1.0_x64-setup.exe": {
       "app": "tools",
@@ -145,8 +154,9 @@
       "fileId": "77285bb792f700ad705a494b47558c4d",
       "downloadUrl": "https://pan.ezv.cc/d/77285bb792f700ad705a494b47558c4d",
       "shareUrl": "https://pan.ezv.cc/f/77285bb792f700ad705a494b47558c4d",
-      "status": "reviewing",
-      "uploadedAt": "2026-11-29"
+      "status": "published",
+      "uploadedAt": "2026-11-29",
+      "visibility": "public"
     },
     "Shadowmoon Translater_0.1.0_x64-setup.exe": {
       "app": "translater",
@@ -157,8 +167,9 @@
       "fileId": "639d9e36587451742c21bd5fb451d010",
       "downloadUrl": "https://pan.ezv.cc/d/639d9e36587451742c21bd5fb451d010",
       "shareUrl": "https://pan.ezv.cc/f/639d9e36587451742c21bd5fb451d010",
-      "status": "reviewing",
-      "uploadedAt": "2026-11-29"
+      "status": "published",
+      "uploadedAt": "2026-11-29",
+      "visibility": "public"
     },
     "Shadowmoon Zip_0.7.0_x64-setup.exe": {
       "app": "zip",
@@ -169,8 +180,9 @@
       "fileId": "0eb10025aec3cae6f0ff75dcc330407f",
       "downloadUrl": "https://pan.ezv.cc/d/0eb10025aec3cae6f0ff75dcc330407f",
       "shareUrl": "https://pan.ezv.cc/f/0eb10025aec3cae6f0ff75dcc330407f",
-      "status": "reviewing",
-      "uploadedAt": "2026-11-29"
+      "status": "published",
+      "uploadedAt": "2026-11-29",
+      "visibility": "public"
     }
   }
 }
