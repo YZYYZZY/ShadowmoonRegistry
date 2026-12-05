@@ -1,0 +1,16 @@
+[package]
+name = "shadowmoon-covenant"
+version = "0.1.0"
+edition = "2021"
+description = "Shadowmoon 年度整活契约：跨应用共享的本地应答状态（零依赖）"
+publish = false
+
+[lib]
+name = "shadowmoon_covenant"
+path = "src/lib.rs"
+
+# 故意不依赖 serde / serde_json：
+# 1. 它只是一个 6 字段的小文件，手写解析够用
+# 2. 引入 serde 会让 15 个应用的 Cargo.lock 各自重新解析版本，
+#    触发大量重编译（实测会撞上杀软拦截新生成的 build script）
+[dependencies]

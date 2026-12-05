@@ -1,0 +1,113 @@
+/* 年度整活契约 · 弹窗
+ *
+ * 严格按 docs/02 第 7 节：
+ *   容器 6px 圆角 / 1px 线条分层 / 金色只做焦点不发光 / 缓动 --sm-ease
+ * 刻意做得像「产品更新提示」，不像剧情道具。
+ */
+
+.covenant-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  animation: covenant-fade var(--sm-dur-hover, 120ms) var(--sm-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+@keyframes covenant-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.covenant {
+  width: min(400px, calc(100vw - 48px));
+  padding: 20px 20px 16px;
+  background: var(--sm-glass-bg-strong, rgba(20, 20, 24, 0.94));
+  border: 1px solid var(--sm-glass-border, rgba(255, 255, 255, 0.1));
+  border-radius: var(--sm-r-panel, 6px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  animation: covenant-rise var(--sm-dur-panel, 180ms) var(--sm-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+@keyframes covenant-rise {
+  from { opacity: 0; transform: translateY(6px) scale(0.995); }
+  to { opacity: 1; transform: none; }
+}
+
+.covenant-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sm-fg, #f2f2f2);
+  letter-spacing: 0.01em;
+}
+
+.covenant-body {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--sm-fg-2, rgba(255, 255, 255, 0.72));
+}
+
+.covenant-note {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--sm-line, rgba(255, 255, 255, 0.08));
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--sm-fg-3, rgba(255, 255, 255, 0.45));
+}
+
+.covenant-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.covenant-spacer { flex: 1; }
+
+.covenant-btn {
+  height: 26px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--sm-r-control, 4px);
+  background: transparent;
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: color var(--sm-dur-hover, 120ms) var(--sm-ease),
+    background var(--sm-dur-hover, 120ms) var(--sm-ease),
+    border-color var(--sm-dur-hover, 120ms) var(--sm-ease);
+}
+
+.covenant-btn.ghost {
+  color: var(--sm-fg-3, rgba(255, 255, 255, 0.45));
+}
+
+.covenant-btn.ghost:hover {
+  color: var(--sm-fg, #f2f2f2);
+  background: var(--sm-hover-3, rgba(255, 255, 255, 0.06));
+}
+
+/* 主按钮：金色描边是唯一强调，不填充（金色不铺面） */
+.covenant-btn.primary {
+  color: var(--sm-gold, #c9a24b);
+  border-color: var(--sm-gold-line, rgba(201, 162, 75, 0.42));
+}
+
+.covenant-btn.primary:hover {
+  background: var(--sm-gold-ghost, rgba(201, 162, 75, 0.1));
+}
+
+.covenant-btn:focus-visible {
+  outline: none;
+  border-color: var(--sm-gold-line, rgba(201, 162, 75, 0.42));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .covenant-mask, .covenant { animation: none; }
+}
