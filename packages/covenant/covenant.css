@@ -25,10 +25,11 @@
 .covenant {
   width: min(400px, calc(100vw - 48px));
   padding: 20px 20px 16px;
-  background: var(--sm-glass-bg-strong, rgba(20, 20, 24, 0.94));
-  border: 1px solid var(--sm-glass-border, rgba(255, 255, 255, 0.1));
+  /* 弹窗浮在所有层级之上，用二级表面（#131313）而不是玻璃底（#080808 太暗，会融进背景） */
+  background: var(--sm-surface-2, #131313);
+  border: 1px solid var(--sm-line-strong, rgba(255, 255, 255, 0.14));
   border-radius: var(--sm-r-panel, 6px);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--sm-panel-shadow, 0 14px 40px rgba(0, 0, 0, 0.55));
   animation: covenant-rise var(--sm-dur-panel, 180ms) var(--sm-ease, cubic-bezier(0.2, 0, 0, 1));
 }
 

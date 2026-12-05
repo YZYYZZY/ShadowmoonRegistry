@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>契约弹窗 · 视觉校验</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="./covenant.css">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #050505;
+    display: grid;
+    place-items: center;
+    font-family: var(--sm-font, system-ui);
+  }
+  /* 只在本页抵消遮罩的全屏定位，便于截图 */
+  .covenant-mask { position: static; background: transparent; backdrop-filter: none; }
+</style>
+</head>
+<body>
+  <div class="covenant-mask">
+    <div class="covenant" role="dialog" aria-modal="true">
+      <h2 class="covenant-title">年度整活</h2>
+      <p class="covenant-body">每年这个时候，我们会做一次很小的活动。</p>
+      <p class="covenant-body">只在界面上留一点变化，不动任何功能。</p>
+      <p class="covenant-note">接受后，部分应用在特定日子会不太一样。不接受也完全不影响使用。</p>
+      <div class="covenant-actions">
+        <button class="covenant-btn ghost">不用再问</button>
+        <span class="covenant-spacer"></span>
+        <button class="covenant-btn ghost">暂不</button>
+        <button class="covenant-btn primary">接受</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
