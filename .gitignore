@@ -30,3 +30,6 @@ desktop.ini
 packages/node_modules/
 .cov-test/
 packages/icons/node_modules/
+
+# 图标原始压缩包（已解压到 packages/icons/）
+Shadowmoon_图标套系*.zip
