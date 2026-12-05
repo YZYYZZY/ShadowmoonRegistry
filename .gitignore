@@ -33,3 +33,6 @@ packages/icons/node_modules/
 
 # 图标原始压缩包（已解压到 packages/icons/）
 Shadowmoon_图标套系*.zip
+
+# 身份演示的编译产物
+packages/identity/demo.js

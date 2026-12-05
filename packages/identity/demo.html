@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>身份系统演示 · Shadowmoon</title>
+<style>
+  :root {
+    --bg: #09090b; --surface: #0d0d0f; --line: rgba(255,255,255,0.07);
+    --fg: #e8e4da; --fg-2: rgba(232,228,218,0.62); --fg-3: rgba(232,228,218,0.34);
+    --gold: #f3c34a; --gold-deep: #b9832a;
+    --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font: 14px/1.7 "MiSans", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+    padding: 32px 24px; max-width: 880px; margin: 0 auto;
+  }
+  h1 { font-size: 15px; font-weight: 500; letter-spacing: 0.02em; }
+  .sub { margin-top: 4px; font-size: 11.5px; color: var(--fg-3); }
+  .card {
+    margin-top: 20px; padding: 18px 20px;
+    border: 1px solid var(--line); border-radius: 6px; background: var(--surface);
+  }
+  .lbl { font-size: 10px; color: var(--fg-3); letter-spacing: 0.1em; text-transform: uppercase; }
+  .uid { margin-top: 6px; font-family: var(--mono); font-size: 26px; color: var(--gold); letter-spacing: 0.1em; }
+  .voice { margin-top: 10px; font-size: 17px; color: var(--fg); line-height: 1.6; }
+  .voice.anomalous { color: var(--gold); }
+  .flag { margin-top: 6px; font-size: 11px; color: var(--gold-deep); min-height: 18px; }
+  .backup { margin-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--fg-3); word-break: break-all; }
+  button {
+    height: 28px; padding: 0 12px; margin-top: 12px;
+    border: 1px solid var(--line); border-radius: 4px;
+    background: transparent; color: var(--fg-2); font: inherit; font-size: 12px; cursor: pointer;
+  }
+  button:hover { color: var(--fg); border-color: rgba(255,255,255,0.2); }
+  input {
+    width: 100%; height: 30px; margin-top: 10px; padding: 0 10px;
+    border: 1px solid var(--line); border-radius: 4px;
+    background: var(--bg); color: var(--fg); font-family: var(--mono); font-size: 11px; outline: none;
+  }
+  input:focus { border-color: var(--gold-deep); }
+  .others { margin-top: 12px; max-height: 320px; overflow-y: auto; }
+  .row {
+    display: flex; gap: 10px; padding: 5px 8px; border-radius: 3px;
+    font-size: 11.5px; color: var(--fg-3);
+  }
+  .row:nth-child(odd) { background: rgba(255,255,255,0.015); }
+  .row.hit { color: var(--gold); background: rgba(243,195,74,0.06); }
+  .row .u { flex: none; width: 64px; font-family: var(--mono); font-size: 10.5px; }
+  .row .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta { margin-top: 10px; font-size: 11px; color: var(--fg-3); }
+  .meta b { color: var(--gold); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<h1>身份系统 · 一人一世界</h1>
+<p class="sub">同一个 UID、同一天，永远得到同一个答案。换个 UID，世界就变了一点。</p>
+
+<div class="card">
+  <div class="lbl">你的编号</div>
+  <div class="uid" id="uid">----</div>
+  <div class="lbl" style="margin-top:16px">今天你会看到</div>
+  <div class="voice" id="voice">…</div>
+  <div class="flag" id="flag"></div>
+  <div class="lbl" style="margin-top:16px">身份备份（抄下来）</div>
+  <div class="backup" id="backup">…</div>
+  <button id="reroll">换一个身份</button>
+</div>
+
+<div class="card">
+  <div class="lbl">恢复身份</div>
+  <input id="restore-input" placeholder="粘贴那串备份字符" />
+  <button id="restore">恢复</button>
+  <div class="meta" id="restore-msg"></div>
+</div>
+
+<div class="card">
+  <div class="lbl">同样一天，另外 49 个人看到的</div>
+  <div class="others" id="others"></div>
+  <div class="meta">其中 <b id="hit-count">0</b> 个人看到了不一样的话</div>
+</div>
+
+<script type="module" src="./demo.js"></script>
+</body>
+</html>
