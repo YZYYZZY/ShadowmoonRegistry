@@ -141,8 +141,18 @@ export function CovenantDialog({
   );
 }
 
-/** 一行接入：hook + 弹窗绑好 */
+/**
+ * 一行接入：hook + 弹窗绑好。
+ *
+ * 不传 locale 时读 `<html lang>`——各应用入口都会先跑 initPrefs()，
+ * 它会写好语言标记。这样接入方不用关心 i18n。
+ */
 export function CovenantGate({ locale }: { locale?: "zh" | "en" }) {
   const { asking, accept, later, never } = useCovenant();
-  return <CovenantDialog open={asking} locale={locale} onAccept={accept} onLater={later} onNever={never} />;
+  const lang =
+    locale ??
+    (typeof document !== "undefined" && document.documentElement.lang.toLowerCase().startsWith("en")
+      ? "en"
+      : "zh");
+  return <CovenantDialog open={asking} locale={lang} onAccept={accept} onLater={later} onNever={never} />;
 }
