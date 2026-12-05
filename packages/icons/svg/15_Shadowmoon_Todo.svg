@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"
+ viewBox="0 0 96 96" role="img" aria-labelledby="t">
+<title id="t">Shadowmoon Todo</title>
+<!--
+  Shadowmoon / Todo / v1.0
+  剪影：无发光、无投影、无高光、无描边光。
+  仅 Todo 使用一处双色渐变拼接（亮金黄 → 琥珀金），其余图标全为纯色。
+  局部坐标 0 0 96 96；内容包围盒最大边 72，光学中心 (48,48)。
+  删除下方 rect 即可获得透明背景版本。
+  色值：底色 #09090B / 亮金黄 #F3C34A / 琥珀金 #B9832A / 古铜金 #6E5320
+  （所有负形挖空均使用底色，换底色时全局替换 #09090B 即可）
+-->
+<rect width="96" height="96" rx="20" fill="#09090B"/>
+<g id="symbol"><g class="normalized" transform="translate(48 48) scale(1.0177) translate(-48.875 -47.875)">
+  <defs>
+    <linearGradient id="sm-todo-grad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#F3C34A"/>
+      <stop offset="0.4" stop-color="#F3C34A"/>
+      <stop offset="1" stop-color="#B9832A"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 50 L40 70" fill="none" stroke="#F3C34A" stroke-width="13"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 70 L78 26" fill="none" stroke="url(#sm-todo-grad)"
+        stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</svg>

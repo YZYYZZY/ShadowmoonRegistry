@@ -1,0 +1,13 @@
+{
+  "name": "@shadowmoon/icons",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Shadowmoon 图标套系：15 个 SVG + 转 PNG/ICO 的脚本",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "png-to-ico": "^2.1.8"
+  }
+}

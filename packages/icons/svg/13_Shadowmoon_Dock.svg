@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"
+ viewBox="0 0 96 96" role="img" aria-labelledby="t">
+<title id="t">Shadowmoon Dock</title>
+<!--
+  Shadowmoon / Dock / v1.0
+  剪影：无发光、无投影、无高光、无描边光。
+  仅 Todo 使用一处双色渐变拼接（亮金黄 → 琥珀金），其余图标全为纯色。
+  局部坐标 0 0 96 96；内容包围盒最大边 72，光学中心 (48,48)。
+  删除下方 rect 即可获得透明背景版本。
+  色值：底色 #09090B / 亮金黄 #F3C34A / 琥珀金 #B9832A / 古铜金 #6E5320
+  （所有负形挖空均使用底色，换底色时全局替换 #09090B 即可）
+-->
+<rect width="96" height="96" rx="20" fill="#09090B"/>
+<g id="symbol"><g class="normalized" transform="translate(48 48) scale(0.9028) translate(-47.875 -62.875)">
+  <rect x="8" y="72" width="80" height="14" rx="7" fill="#B9832A"/>
+  <rect x="16" y="40" width="14" height="14" rx="4" fill="#F3C34A"/>
+  <rect x="34" y="40" width="14" height="14" rx="4" fill="#F3C34A"/>
+  <rect x="52" y="40" width="14" height="14" rx="4" fill="#F3C34A"/>
+  <rect x="70" y="40" width="14" height="14" rx="4" fill="#F3C34A"/></g>
+</g>
+</svg>

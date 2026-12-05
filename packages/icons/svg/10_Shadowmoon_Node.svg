@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"
+ viewBox="0 0 96 96" role="img" aria-labelledby="t">
+<title id="t">Shadowmoon Node</title>
+<!--
+  Shadowmoon / Node / v1.0
+  剪影：无发光、无投影、无高光、无描边光。
+  仅 Todo 使用一处双色渐变拼接（亮金黄 → 琥珀金），其余图标全为纯色。
+  局部坐标 0 0 96 96；内容包围盒最大边 72，光学中心 (48,48)。
+  删除下方 rect 即可获得透明背景版本。
+  色值：底色 #09090B / 亮金黄 #F3C34A / 琥珀金 #B9832A / 古铜金 #6E5320
+  （所有负形挖空均使用底色，换底色时全局替换 #09090B 即可）
+-->
+<rect width="96" height="96" rx="20" fill="#09090B"/>
+<g id="symbol"><g class="normalized" transform="translate(48 48) scale(1.0627) translate(-47.875 -48.875)">
+  <path d="M26 28 L70 28 L48 70 Z" fill="none" stroke="#B9832A" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="26.0,15.0 37.3,21.5 37.3,34.5 26.0,41.0 14.7,34.5 14.7,21.5" fill="#F3C34A"/>
+  <polygon points="70.0,15.0 81.3,21.5 81.3,34.5 70.0,41.0 58.7,34.5 58.7,21.5" fill="#F3C34A"/>
+  <polygon points="48.0,57.0 59.3,63.5 59.3,76.5 48.0,83.0 36.7,76.5 36.7,63.5" fill="#F3C34A"/></g>
+</g>
+</svg>

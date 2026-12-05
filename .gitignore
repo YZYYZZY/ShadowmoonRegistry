@@ -29,3 +29,4 @@ desktop.ini
 # packages 的 node_modules 是指向 apps/hub 的 junction（仅为共享组件解析依赖）
 packages/node_modules/
 .cov-test/
+packages/icons/node_modules/
