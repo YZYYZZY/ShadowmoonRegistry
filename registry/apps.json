@@ -364,6 +364,24 @@
         "due-date",
         "search"
       ]
+    },
+    {
+      "id": "note",
+      "name": "Shadowmoon Note",
+      "shortName": "Note",
+      "tagline": "一篇一个 .md 文件，文件永远是你的",
+      "category": "core",
+      "version": "0.1.0",
+      "channel": "dev",
+      "entry": "note.exe",
+      "size": 0,
+      "updatedAt": "2026-12-05",
+      "status": "planned",
+      "capabilities": [
+        "markdown",
+        "autosave",
+        "plain-files"
+      ]
     }
   ]
 }
