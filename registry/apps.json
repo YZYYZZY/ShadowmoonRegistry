@@ -400,6 +400,23 @@
         "epic",
         "launch"
       ]
+    },
+    {
+      "id": "boost",
+      "name": "Shadowmoon Boost",
+      "shortName": "Boost",
+      "tagline": "给网络换一条能走通的路",
+      "category": "system",
+      "version": "0.3.0",
+      "channel": "dev",
+      "entry": "boost.exe",
+      "size": 0,
+      "updatedAt": "2026-12-06",
+      "status": "planned",
+      "capabilities": [
+        "ip-probe",
+        "hosts"
+      ]
     }
   ]
 }
