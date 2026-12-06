@@ -382,6 +382,24 @@
         "autosave",
         "plain-files"
       ]
+    },
+    {
+      "id": "games",
+      "name": "Shadowmoon Games",
+      "shortName": "Games",
+      "tagline": "扫描本机装了什么，双击就玩",
+      "category": "media",
+      "version": "0.3.0",
+      "channel": "dev",
+      "entry": "games.exe",
+      "size": 0,
+      "updatedAt": "2026-12-06",
+      "status": "planned",
+      "capabilities": [
+        "steam",
+        "epic",
+        "launch"
+      ]
     }
   ]
 }
