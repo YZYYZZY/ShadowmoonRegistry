@@ -389,16 +389,19 @@
       "shortName": "Games",
       "tagline": "扫描本机装了什么，双击就玩",
       "category": "media",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "channel": "dev",
       "entry": "games.exe",
       "size": 0,
-      "updatedAt": "2026-12-06",
+      "updatedAt": "2026-12-11",
       "status": "planned",
       "capabilities": [
         "steam",
         "epic",
-        "launch"
+        "launch",
+        "scrape",
+        "playtime",
+        "themes"
       ]
     },
     {
