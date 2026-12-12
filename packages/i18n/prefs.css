@@ -1,0 +1,52 @@
+/* ============================================================================
+ * 顶栏偏好控件：外观 / 语言 / 面板
+ * ----------------------------------------------------------------------------
+ * 这段以前在 18 个应用里各抄一份，抄的过程中就漂了：
+ * 高度有 24 的也有 26 的，语言按钮有的给 min-width 有的没给，
+ * 而 island / note / games / boost 四个应用干脆一条都没抄到，
+ * 按钮直接用浏览器默认样式——白底、系统字体、宽度随文字变。
+ *
+ * 所以收到这里。各应用在 main.tsx 里于自己的样式之后引入，
+ * 保证覆盖掉历史遗留的那几份，就不再需要逐个应用对齐了。
+ * ========================================================================= */
+
+.pref-group { display: inline-flex; align-items: center; gap: 2px; height: 26px; }
+.pref-btn {
+  height: 24px; min-width: 26px; padding: 0 7px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  border: 1px solid transparent; border-radius: var(--sm-r-control);
+  background: transparent; color: var(--sm-fg-3);
+  font: inherit; font-size: 10.5px; cursor: pointer; white-space: nowrap;
+  transition: color var(--sm-dur-hover) var(--sm-ease),
+              background var(--sm-dur-hover) var(--sm-ease);
+}
+.pref-btn:hover { color: var(--sm-fg); background: var(--sm-hover-3); }
+.pref-btn:focus-visible { outline: 1px solid var(--sm-gold); outline-offset: 1px; }
+.pref-btn.mono { font-family: var(--sm-font-mono); letter-spacing: 0.04em; }
+.pref-sep { width: 1px; height: 14px; background: var(--sm-line); margin: 0 3px; }
+.pref-section { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pref-seg { display: inline-flex; border: 1px solid var(--sm-line-strong); border-radius: var(--sm-r-control); overflow: hidden; }
+.pref-seg button {
+  height: 22px; padding: 0 9px; border: 0; border-right: 1px solid var(--sm-line);
+  background: transparent; color: var(--sm-fg-3);
+  font: inherit; font-size: 10.5px; cursor: pointer; white-space: nowrap;
+  transition: background var(--sm-dur-hover) var(--sm-ease), color var(--sm-dur-hover) var(--sm-ease);
+}
+.pref-seg button:last-child { border-right: 0; }
+.pref-seg button:hover { color: var(--sm-fg); background: var(--sm-hover-2); }
+.pref-seg button.on { color: var(--sm-gold); background: var(--sm-gold-a08); }
+.pref-seg button:focus-visible { outline: 1px solid var(--sm-gold); outline-offset: -1px; }
+.pref-group { position: relative; }
+.pref-inline { display: grid; gap: 12px; }
+.pref-section .grow { flex: 1; min-width: 0; color: var(--sm-fg-2); font-size: 11.5px; }
+.pref-pop {
+  position: absolute; top: 30px; right: 0; z-index: var(--sm-z-overlay);
+  width: 244px; padding: 14px;
+  display: grid; gap: 12px;
+  background: var(--sm-glass-bg-strong);
+  border: 1px solid var(--sm-glass-border);
+  border-radius: var(--sm-r-panel);
+  box-shadow: var(--sm-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--sm-glass-blur)) saturate(var(--sm-glass-sat));
+  backdrop-filter: blur(var(--sm-glass-blur)) saturate(var(--sm-glass-sat));
+}
