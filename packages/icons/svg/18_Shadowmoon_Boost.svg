@@ -16,7 +16,7 @@
   色值：底色 #09090B / 亮金黄 #F3C34A / 琥珀金 #B9832A / 古铜金 #6E5320
 -->
 <rect width="96" height="96" rx="20" fill="#09090B"/>
-<g id="symbol" transform="rotate(-18 48 48)">
+<g id="symbol" transform="rotate(-45 48 48)">
   <!-- 箭头：细长，中心在 y=48 -->
   <path d="M32 39 h30 l15 9 -15 9 h-30 a4 4 0 0 1 -4 -4 v-10 a4 4 0 0 1 4 -4 z" fill="#F3C34A"/>
   <!-- 尾线一（长） -->
