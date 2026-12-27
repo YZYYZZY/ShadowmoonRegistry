@@ -40,7 +40,7 @@ REPO_MAP = {
     "node": "ShadowmoonNode", "tools": "ShadowmoonTools", "desk": "ShadowmoonDesk",
     "dock": "ShadowmoonDock", "island": "ShadowmoonIsland", "todo": "ShadowmoonTodo",
     "note": "ShadowmoonNote",
-    "games": "ShadowmoonGames", "boost": "ShadowmoonBoost",
+    "games": "ShadowmoonGames", "boost": "ShadowmoonBoost", "snap": "ShadowmoonSnap",
 }
 
 
