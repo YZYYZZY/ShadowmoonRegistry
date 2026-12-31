@@ -424,11 +424,11 @@
     {
       "id": "snap",
       "name": "Shadowmoon Snap",
-      "tagline": "框住一块，讲清楚它｜截图 · 标注 · 复制",
-      "version": "0.1.0",
+      "tagline": "框住一块，讲清楚它｜截图 · 贴图 · 识字",
+      "version": "0.2.0",
       "repo": "https://github.com/YZYYZZY/ShadowmoonSnap",
       "dir": "apps/snap",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-31",
       "icon": "packages/icons/svg/19_Shadowmoon_Snap.svg"
     }
   ]
